@@ -987,6 +987,8 @@ export type Database = {
           customer_id: string
           delivered_at: string | null
           device_id: string
+          device_lock_type: string
+          device_lock_value: string | null
           diagnosis: string | null
           discount: number
           estimated_at: string | null
@@ -1012,6 +1014,8 @@ export type Database = {
           customer_id: string
           delivered_at?: string | null
           device_id: string
+          device_lock_type?: string
+          device_lock_value?: string | null
           diagnosis?: string | null
           discount?: number
           estimated_at?: string | null
@@ -1037,6 +1041,8 @@ export type Database = {
           customer_id?: string
           delivered_at?: string | null
           device_id?: string
+          device_lock_type?: string
+          device_lock_value?: string | null
           diagnosis?: string | null
           discount?: number
           estimated_at?: string | null
