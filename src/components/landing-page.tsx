@@ -1,5 +1,6 @@
 import { ArrowRight, BarChart3, Check, CircleDollarSign, ClipboardList, Clock3, Monitor, Package, ShieldCheck, Smartphone, TrendingUp, Users, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { formatPlanPrice, isDecemberOffer, lifetimePlan } from "@/lib/subscriptions";
 import screenVisaoGeral from "@/assets/screen-visao-geral.png";
 import screenNovaOs from "@/assets/screen-nova-os.png";
 import screenGarantia from "@/assets/screen-garantia.png";
@@ -45,11 +46,11 @@ export function LandingPage() {
   ];
 
   const plans = [
-    { id: "pontotech_lifetime", name: "Vitalício", price: "R$ 127,00", period: " pagamento único", detail: "Pague uma vez. Organize sua assistência todos os dias.", equivalent: "Sem mensalidade · Sem renovação automática", featured: true },
+    { id: lifetimePlan.id, name: lifetimePlan.name, price: formatPlanPrice(lifetimePlan.amount), period: " pagamento único", detail: "Pague uma vez. Organize sua assistência todos os dias.", equivalent: "Sem mensalidade · Sem renovação automática", featured: true },
   ];
 
   return <main className="min-h-screen overflow-x-clip bg-background text-foreground">
-    <div className="sales-strip px-4 py-2 text-center text-xs font-bold sm:text-sm">Mais de 300 usuários ativos já organizam a assistência com o Service Pro OS · 7 dias de garantia</div>
+    <div className="sales-strip px-4 py-2 text-center text-xs font-bold sm:text-sm">{isDecemberOffer() ? `Dezembro · Acesso vitalício por ${formatPlanPrice(lifetimePlan.amount)} · Sem mensalidades` : 'Acesso vitalício · Pagamento único · 7 dias de garantia'}</div>
     <header className="sticky top-0 z-30 border-b border-border/70 bg-background/90 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
         <a href="/planos" className="flex items-center gap-3" aria-label="Service Pro OS - início">
@@ -150,11 +151,11 @@ export function LandingPage() {
         <div className="mx-auto max-w-2xl text-center"><p className="text-sm font-bold uppercase tracking-widest text-primary">Vitalício</p><h2 className="mt-3 font-display text-3xl font-extrabold sm:text-4xl">Todos os recursos. Um único pagamento.</h2><p className="mt-4 text-muted-foreground">OS, garantias, clientes, estoque, vendas e financeiro incluídos na licença vitalícia. R$ 127,00 por empresa, sem mensalidade. Garantia de reembolso de 7 dias.</p></div>
         <div className="mx-auto mt-10 grid max-w-xl gap-5">
           {plans.map((plan) => <article key={plan.name} className={`relative flex flex-col rounded-lg border bg-card p-6 ${plan.featured ? "border-primary shadow-xl ring-1 ring-primary/20" : ""}`}>
-            {plan.featured && <span className="absolute -top-3 left-6 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">Acesso vitalício</span>}
+            {plan.featured && <span className="sales-badge absolute -top-3 left-6 rounded-full px-3 py-1 text-xs font-bold">{isDecemberOffer() ? 'Condição especial de dezembro' : 'Acesso vitalício'}</span>}
             <h3 className="font-display text-xl font-bold">{plan.name}</h3><p className="mt-2 text-sm text-muted-foreground">{plan.detail}</p>
             <p className="mt-6"><span className="font-display text-3xl font-extrabold">{plan.price}</span><span className="text-sm text-muted-foreground">{plan.period}</span></p>
             <p className="mt-3 text-xs leading-5 text-muted-foreground">{plan.equivalent}</p><p className="mt-6 font-semibold">Incluído neste plano</p><ul className="mt-4 grid gap-3 text-sm text-muted-foreground">{included.map((benefit) => <li key={benefit} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" /><span>{benefit}</span></li>)}</ul><div className="h-7" />
-            <Button asChild variant={plan.featured ? "default" : "outline"} className="mt-auto w-full gap-2 self-end"><a href={`/comprar?plano=${plan.id}`}>Comprar sistema vitalício <ArrowRight className="size-4" /></a></Button>
+            <Button asChild variant={plan.featured ? "default" : "outline"} className="sales-cta mt-auto w-full gap-2 self-end"><a href={`/comprar?plano=${plan.id}`}>Comprar sistema vitalício <ArrowRight className="size-4" /></a></Button>
             
           </article>)}
         </div>

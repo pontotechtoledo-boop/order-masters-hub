@@ -9,6 +9,8 @@ export const allPlans = [...subscriptionPlans, lifetimePlan] as const;
 export type PlanId = (typeof allPlans)[number]["id"];
 export const LIFETIME_PERIOD_END = "infinity";
 export const isLifetimePlan = (id: string | null | undefined) => id === lifetimePlan.id;
+/** December messaging is seasonal only; it never changes the checkout amount. */
+export const isDecemberOffer = (now = new Date()) => now.getUTCMonth() === 11;
 export function selectedPlan(value: unknown): PlanId | undefined {
   return allPlans.find(plan => plan.id === value)?.id;
 }

@@ -16,8 +16,18 @@ test('public purchase requires valid CPF or CNPJ',()=>{
 });
 test('public purchase normalizes email',()=>assert.equal(purchaseInput.parse(input).email,'test@example.com'));
 test('purchase accepts only catalog plans and explicit agreement',()=>{
+  assert.equal(purchaseInput.safeParse({...input,priceId:'pontotech_lifetime'}).success,true);
   assert.equal(purchaseInput.safeParse({...input,priceId:'free'}).success,false);
   assert.equal(purchaseInput.safeParse({...input,acceptedTerms:false}).success,false);
+});
+test('confirmed lifetime purchase activates without an expiry date',()=>{
+  assert.equal(paidPurchaseCanActivate('paid',{priceId:'pontotech_lifetime',status:'active',periodEnd:'infinity'},Date.parse('2100-12-03T00:00:00Z')),true);
+});
+test('unpaid or revoked lifetime purchase cannot activate',()=>{
+  const payload={priceId:'pontotech_lifetime',status:'active',periodEnd:'infinity'};
+  assert.equal(paidPurchaseCanActivate('pending',payload),false);
+  assert.equal(paidPurchaseCanActivate('revoked',payload),false);
+  assert.equal(paidPurchaseCanActivate('paid',{...payload,status:'unpaid'}),false);
 });
 test('only confirmed paid purchase with current period permits activation',()=>{
   const now=Date.parse('2026-11-05T00:00:00Z');

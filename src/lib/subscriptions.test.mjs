@@ -1,8 +1,13 @@
 import { describe, expect, test } from "bun:test";
-import { findPlan, hasPaidAccess, isInRenewalGrace, selectedPlan } from "./subscriptions";
+import { findPlan, hasPaidAccess, isInRenewalGrace, selectedPlan, isDecemberOffer } from "./subscriptions";
 describe("Planos aprovados", () => {
-  test("escolha antecipada só aceita os três planos do catálogo", () => {
-    for (const id of ["pontotech_monthly", "pontotech_quarterly", "pontotech_yearly"]) expect(selectedPlan(id)).toBe(id);
+  test("destaque de dezembro não permanece em janeiro", () => {
+    expect(isDecemberOffer(new Date("2026-12-03T22:21:00Z"))).toBe(true);
+    expect(isDecemberOffer(new Date("2027-01-01T00:00:00Z"))).toBe(false);
+    expect(findPlan("pontotech_lifetime").amount).toBe(12700);
+  });
+  test("escolha antecipada aceita o vitalício e os planos anteriores do catálogo", () => {
+    for (const id of ["pontotech_monthly", "pontotech_quarterly", "pontotech_yearly", "pontotech_lifetime"]) expect(selectedPlan(id)).toBe(id);
     expect(selectedPlan("outro_plano")).toBeUndefined();
     expect(selectedPlan(null)).toBeUndefined();
   });
@@ -20,6 +25,20 @@ describe("Planos aprovados", () => {
   test("mensal R$ 29,90 por mês", () => { expect(findPlan("pontotech_monthly")).toMatchObject({ amount: 2990, interval: "month", frequency: 1 }); });
   test("trimestral R$ 69,90 a cada três meses", () => { expect(findPlan("pontotech_quarterly")).toMatchObject({ amount: 6990, interval: "month", frequency: 3 }); });
   test("anual R$ 299,90 por ano", () => { expect(findPlan("pontotech_yearly")).toMatchObject({ amount: 29990, interval: "year", frequency: 1 }); });
+  test("vitalício custa R$ 127 em pagamento único, sem recorrência", () => {
+    expect(findPlan("pontotech_lifetime")).toMatchObject({ amount: 12700, interval: null, frequency: 0 });
+  });
+  test("licença vitalícia confirmada mantém acesso sem vencimento", () => {
+    const license = { status: "active", current_period_end: "infinity" };
+    expect(hasPaidAccess(license, Date.parse("2100-12-03T00:00:00Z"))).toBe(true);
+    expect(isInRenewalGrace(license, Date.parse("2100-12-03T00:00:00Z"))).toBe(false);
+  });
+  test("licença vitalícia revogada por reembolso não libera acesso", () => {
+    expect(hasPaidAccess({ status: "unpaid", current_period_end: "infinity" })).toBe(false);
+  });
+  test("pagamento vitalício pendente não libera acesso permanente", () => {
+    expect(hasPaidAccess({ status: "pending", current_period_end: "infinity" })).toBe(false);
+  });
   test("rejeita plano desconhecido", () => { expect(() => findPlan("pontotech_weekly")).toThrow("Plano inválido."); });
   test("assinatura renovada libera uso e não mantém aviso de vencimento", () => {
     const renewed = { status: "active", current_period_end: "2026-12-05T00:00:00Z" };

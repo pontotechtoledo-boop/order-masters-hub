@@ -39,3 +39,4 @@
 - Share the login presentation between root and legacy auth routes; keep the sales page independent so advertising destinations never become sign-in pages.
 
 - Represent lifetime periods with PostgreSQL infinity, never a distant expiry date; preserve event-bound refunds and service-role-only entitlement writes.
+- Derive seasonal December messaging from the shared UTC calendar helper, without changing checkout prices; this prevents stale seasonal claims in January.

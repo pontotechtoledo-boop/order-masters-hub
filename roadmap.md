@@ -1,8 +1,12 @@
 ## Oferta vitalícia — dezembro de 2026
-- [ ] Liberar compra única de R$ 127, com ativação segura, acesso permanente e revogação por reembolso.
-- [ ] Trocar chamadas comerciais e metadados para vitalício; aplicar amarelo com azul e branco.
-- [ ] Conferir Pix na conta Stripe, pagamento de teste, confirmação e acesso; publicação depende do usuário.
-- [ ] Entregar prompt da atualização; módulos mensais, cache, tutoriais e caixa avançado continuam futuros.
+- [x] Implementar compra única de R$ 127, ativação segura, acesso permanente e revogação por reembolso; funções do banco reconhecem o vitalício. Validação completa de pagamento continua separada abaixo.
+- [x] Trocar chamadas comerciais e metadados para vitalício; aplicar amarelo com azul e branco. Landing, compra e prévia conferidas em 393px e 1280px, sem erros ou corte horizontal.
+- [x] Destacar dezembro sem desconto inventado; remover destaque automaticamente em janeiro, mantendo preço. 31 testes de planos, compra e pagamentos passaram; atualização automática sem erros.
+- [x] Registrar roteiro da atualização em .lovable/reviews/lifetime-update.md; módulos mensais, cache, tutoriais e caixa avançado continuam futuros e fora desta retomada.
+- [ ] Exibir preço de referência real — aguarda resposta do proprietário sobre valor normal e se já foi praticado; não inventar preço anterior.
+- [ ] Liberar Pix — configuração real consultada: pix.available=false; depende de aprovação/disponibilidade da Stripe, não de habilitar texto no site.
+- [ ] Publicar oferta e sincronizar preço de R$ 127 para vendas reais — preço one_time de 12700 BRL confirmado nos testes, ainda ausente no catálogo live; depende da publicação pelo proprietário.
+- [ ] Validar pagamento completo, ativação por e-mail, acesso e reembolso vitalício — preview usa pagamento live e o preço ainda não foi sincronizado; nenhuma cobrança criada nesta retomada.
 
 # Roadmap PontoTech Toledo
 

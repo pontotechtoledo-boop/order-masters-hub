@@ -5,8 +5,8 @@ import { Button } from '@/components/ui/button';
 import { PaymentTestModeBanner } from '@/components/payment-test-mode-banner';
 import { StripeEmbeddedCheckout } from '@/components/stripe-embedded-checkout';
 import { getStripeEnvironment } from '@/lib/stripe';
-import { formatPlanPrice, hasPaidAccess, isInRenewalGrace, RENEWAL_GRACE_MS, subscriptionPlans, allPlans, lifetimePlan, isLifetimePlan, type PlanId } from '@/lib/subscriptions';
-import { changeSubscriptionPlan, createBillingPortal, getBillingOverview, getCheckoutPurchaseReceipt } from '@/utils/subscriptions.functions';
+import { formatPlanPrice, hasPaidAccess, isInRenewalGrace, RENEWAL_GRACE_MS, allPlans, lifetimePlan, isLifetimePlan, type PlanId } from '@/lib/subscriptions';
+import { createBillingPortal, getBillingOverview, getCheckoutPurchaseReceipt } from '@/utils/subscriptions.functions';
 import { reportPaidPurchase } from '@/lib/ads-measurement-browser';
 
 // Operational access remains live even while preview checkout uses test prices.
