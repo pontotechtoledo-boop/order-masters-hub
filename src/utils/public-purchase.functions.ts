@@ -16,7 +16,8 @@ export const startPublicPurchase=createServerFn({method:'POST'}).inputValidator(
     if(exists) return {error:'Não foi possível iniciar a contratação com estes dados. Se você já tem conta, entre no sistema para assinar.'};
     const stripe=createStripeClient(data.environment),plan=findPlan(data.priceId);
     const price=(await stripe.prices.list({lookup_keys:[plan.id]})).data[0];
-    if(!price||!price.active||price.currency!=='brl'||price.unit_amount!==plan.amount||price.recurring?.interval!==plan.interval||price.recurring.interval_count!==plan.frequency) throw new Error('Plano indisponível neste ambiente.');
+    const lifetime=plan.interval===null;
+    if(!price||!price.active||price.currency!=='brl'||price.unit_amount!==plan.amount||(lifetime?price.type!=='one_time':(price.recurring?.interval!==plan.interval||price.recurring.interval_count!==plan.frequency))) throw new Error('Plano indisponível neste ambiente.');
     // Expired unpaid reservations no longer prevent another attempt.
     await supabaseAdmin.from('public_subscription_purchases').update({status:'revoked'}).eq('email',data.email).eq('environment',data.environment).eq('status','pending').lt('expires_at',new Date().toISOString());
     const browserToken=crypto.randomUUID()+crypto.randomUUID();
@@ -25,7 +26,8 @@ export const startPublicPurchase=createServerFn({method:'POST'}).inputValidator(
     try {
       // No legacy email match: this is a new purchase identity, not an authenticated user.
       const customer=await stripe.customers.create({email:data.email,name:data.name,metadata:{publicPurchaseId:purchase.id}});
-      const session=await stripe.checkout.sessions.create({mode:'subscription',ui_mode:'embedded_page',customer:customer.id,line_items:[{price:price.id,quantity:1}],locale:'pt-BR',billing_address_collection:'required',customer_update:{address:'auto'},expires_at:Math.floor(Date.now()/1000)+1800,return_url:`https://serviceproos.app/comprar?purchase=${purchase.id}`,metadata:{publicPurchaseId:purchase.id},subscription_data:{metadata:{publicPurchaseId:purchase.id,checkoutId:purchase.id}}});
+      const metadata={publicPurchaseId:purchase.id,checkoutId:purchase.id};
+      const session=await stripe.checkout.sessions.create({mode:lifetime?'payment':'subscription',ui_mode:'embedded_page',customer:customer.id,line_items:[{price:price.id,quantity:1}],locale:'pt-BR',billing_address_collection:'required',customer_update:{address:'auto'},expires_at:Math.floor(Date.now()/1000)+1800,return_url:`https://serviceproos.app/comprar?purchase=${purchase.id}`,metadata,...(lifetime?{payment_intent_data:{description:'Service Pro OS Vitalício',metadata}}:{subscription_data:{metadata}})});
       if(!session.client_secret) throw new Error('Pagamento indisponível.');
       const {error:saveError}=await supabaseAdmin.from('public_subscription_purchases').update({gateway_session_id:session.id}).eq('id',purchase.id);
       if(saveError) {await stripe.checkout.sessions.expire(session.id);throw saveError;}

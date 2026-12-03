@@ -25,6 +25,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           address?: string | null
@@ -69,6 +70,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -119,6 +121,7 @@ export type Database = {
           serial_number: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           accessories?: string | null
           brand?: string | null
@@ -184,6 +187,7 @@ export type Database = {
           status: Database["public"]["Enums"]["financial_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           branch_id?: string | null
@@ -280,6 +284,7 @@ export type Database = {
           supplier: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           branch_id?: string | null
@@ -354,6 +359,7 @@ export type Database = {
           quantity: number
           unit_cost: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -415,17 +421,18 @@ export type Database = {
           description: string
           event_type: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           order_id: string
           organization_id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
           event_type: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           order_id: string
           organization_id: string
           user_id?: string | null
@@ -435,7 +442,7 @@ export type Database = {
           description?: string
           event_type?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           order_id?: string
           organization_id?: string
           user_id?: string | null
@@ -472,6 +479,7 @@ export type Database = {
           organization_id: string
           storage_path: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -519,6 +527,7 @@ export type Database = {
           status: string
           token: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           company_name: string
@@ -575,6 +584,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -623,6 +633,7 @@ export type Database = {
           trial_ends_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -658,6 +669,7 @@ export type Database = {
           created_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           user_id: string
@@ -686,6 +698,7 @@ export type Database = {
           updated_at: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -731,6 +744,7 @@ export type Database = {
           status: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           activated_at?: string | null
           activation_expires_at?: string | null
@@ -792,6 +806,7 @@ export type Database = {
           unit_cost: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           description: string
           id?: string
@@ -854,6 +869,7 @@ export type Database = {
           total: number
           type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -926,6 +942,7 @@ export type Database = {
           unit_price: number
           warranty_days: number
         }
+        ComputedFields: never
         Insert: {
           cost?: number
           created_at?: string
@@ -981,7 +998,7 @@ export type Database = {
           apparent_issue: string | null
           assigned_to: string | null
           branch_id: string | null
-          checklist: Json
+          checklist: NonNullable<Json>
           completed_at: string | null
           created_at: string
           customer_id: string
@@ -1004,11 +1021,12 @@ export type Database = {
           total: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           apparent_issue?: string | null
           assigned_to?: string | null
           branch_id?: string | null
-          checklist?: Json
+          checklist?: NonNullable<Json>
           completed_at?: string | null
           created_at?: string
           customer_id: string
@@ -1028,14 +1046,14 @@ export type Database = {
           subtotal?: number
           technical_report?: string | null
           terms?: string | null
-          total?: number | null
+          total?: never
           updated_at?: string
         }
         Update: {
           apparent_issue?: string | null
           assigned_to?: string | null
           branch_id?: string | null
-          checklist?: Json
+          checklist?: NonNullable<Json>
           completed_at?: string | null
           created_at?: string
           customer_id?: string
@@ -1055,7 +1073,7 @@ export type Database = {
           subtotal?: number
           technical_report?: string | null
           terms?: string | null
-          total?: number | null
+          total?: never
           updated_at?: string
         }
         Relationships: [
@@ -1109,6 +1127,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           environment: string
@@ -1157,6 +1176,7 @@ export type Database = {
           occurred_at: string
           processed_at: string
         }
+        ComputedFields: never
         Insert: {
           environment: string
           event_id: string
@@ -1193,6 +1213,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cancel_at_period_end?: boolean
           created_at?: string
@@ -1261,6 +1282,7 @@ export type Database = {
           message: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -1295,6 +1317,7 @@ export type Database = {
           terms: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           code?: string
           coverage?: string | null
@@ -1504,13 +1527,16 @@ export type Database = {
         Args: { _changes: Json; _order_id: string }
         Returns: Json
       }
-      ensure_user_organization: { Args: never; Returns: string }
+      ensure_user_organization: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       initialize_public_purchase_identity: {
         Args: { _id: string; _user_id: string }
         Returns: string
       }
       is_org_member: { Args: { _organization_id: string }; Returns: boolean }
-      is_platform_owner: { Args: never; Returns: boolean }
+      is_platform_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
       issue_service_order_warranty: {
         Args: {
           _coverage: string

@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { createStripeClient, verifyWebhook, type StripeEnv } from '@/lib/stripe.server';
 import { stripePeriod, stripeConfirmationKey } from '@/lib/stripe-billing';
 import { publicPurchasePaymentPayload } from '@/lib/public-purchase';
+import { LIFETIME_PERIOD_END, lifetimePlan } from '@/lib/subscriptions';
 
 export const Route = createFileRoute('/api/public/payments/webhook')({staticData:{sitemap:false}, server: { handlers: { POST: async ({ request }) => {
   const environment = new URL(request.url).searchParams.get('env');
@@ -48,8 +49,9 @@ export const Route = createFileRoute('/api/public/payments/webhook')({staticData
     if (error) throw error;
     // Read the verified association, not a browser-provided email or organization.
     if (normalized.invoiceId) {
-      const { data: sub } = await supabaseAdmin.from('subscriptions').select('user_id,payment_confirmed_at').eq('gateway_subscription_id', normalized.payload.subscriptionId).eq('environment', environment).maybeSingle();
+      const { data: sub } = await supabaseAdmin.from('subscriptions').select('user_id,organization_id,payment_confirmed_at').eq('gateway_subscription_id', normalized.payload.subscriptionId).eq('environment', environment).maybeSingle();
       if (!sub?.payment_confirmed_at) throw new Error('Pagamento ainda não associado.');
+      if (String(normalized.payload.subscriptionId).startsWith('life_')) await stopOlderRenewals(environment, sub.organization_id);
       const { data: { user }, error: userError } = await supabaseAdmin.auth.admin.getUserById(sub.user_id);
       if (userError || !user?.email) throw new Error('Destinatário não encontrado.');
       const { sendTemplateEmail } = await import('@/lib/email-templates/send-email');
@@ -71,7 +73,10 @@ async function normalizeEvent(event: { type: string; data: { object: Record<stri
   let type: string;
   if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') {
     const session = await stripe.checkout.sessions.retrieve(String(object['id']));
-    if (session.mode !== 'subscription' || session.payment_status === 'unpaid') return null;
+    // Pix settles later: completed arrives "unpaid" and async_payment_succeeded grants access.
+    if (session.payment_status === 'unpaid') return null;
+    if (session.mode === 'payment') return lifetimeEvent(stripe, session, 'checkout.completed');
+    if (session.mode !== 'subscription') return null;
     subscriptionId = typeof session.subscription === 'string' ? session.subscription : session.subscription?.id;
     sessionId = session.id;
     type = 'checkout.completed';
@@ -94,6 +99,7 @@ async function normalizeEvent(event: { type: string; data: { object: Record<stri
     if (!payment) return null;
     const sessions = await stripe.checkout.sessions.list({ payment_intent: payment, limit: 1 });
     let session = sessions.data[0];
+    if (session?.mode === 'payment') return lifetimeEvent(stripe, session, 'payment.revoked');
     // Subscription invoices aren't always linked through payment_intent checkout filters.
     if (!session) {
       const invoicePayments = await stripe.invoicePayments.list({ payment: { type: 'payment_intent', payment_intent: payment }, limit: 1 });
@@ -125,4 +131,36 @@ async function normalizeEvent(event: { type: string; data: { object: Record<stri
     priceId: item.price.lookup_key ?? item.price.metadata['lovable_external_id'],
     status: subscription.status, ...period, cancelAtPeriodEnd: subscription.cancel_at_period_end,
   } };
+}
+
+type StripeClient = ReturnType<typeof createStripeClient>;
+type CheckoutSession = Awaited<ReturnType<StripeClient['checkout']['sessions']['retrieve']>>;
+// One-time lifetime license: the settled PaymentIntent stands in for a subscription id.
+async function lifetimeEvent(stripe: StripeClient, session: CheckoutSession, type: 'checkout.completed' | 'payment.revoked') {
+  const paymentId = typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id;
+  if (!paymentId) return null;
+  const items = await stripe.checkout.sessions.listLineItems(session.id, { limit: 1 });
+  const price = items.data[0]?.price;
+  const priceId = price?.lookup_key ?? price?.metadata['lovable_external_id'];
+  if (priceId !== lifetimePlan.id) return null;
+  if (type === 'checkout.completed') {
+    const payment = await stripe.paymentIntents.retrieve(paymentId);
+    if (payment.status !== 'succeeded') return null;
+  }
+  const customerId = typeof session.customer === 'string' ? session.customer : session.customer?.id;
+  return { type, invoiceId: type === 'checkout.completed' ? paymentId : undefined, publicPurchaseId: session.metadata?.['publicPurchaseId'], payload: {
+    subscriptionId: `life_${paymentId}`, sessionId: session.id, checkoutId: session.metadata?.['checkoutId'], customerId, priceId,
+    status: 'active', periodStart: new Date(session.created * 1000).toISOString(), periodEnd: LIFETIME_PERIOD_END, cancelAtPeriodEnd: false,
+  } };
+}
+
+// A lifetime license replaces any recurring plan: renewals stop, the paid period stays.
+async function stopOlderRenewals(environment: StripeEnv, organizationId: string) {
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+  const { data: older } = await supabaseAdmin.from('subscriptions').select('gateway_subscription_id').eq('organization_id', organizationId).eq('environment', environment).like('gateway_subscription_id', 'sub_%').in('status', ['active', 'trialing', 'past_due']);
+  const stripe = createStripeClient(environment);
+  for (const row of older ?? []) {
+    try { if (row.gateway_subscription_id) await stripe.subscriptions.update(row.gateway_subscription_id, { cancel_at_period_end: true }); }
+    catch (error) { console.error('Falha ao encerrar renovação anterior', error); }
+  }
 }

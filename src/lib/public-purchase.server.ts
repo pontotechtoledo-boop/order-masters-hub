@@ -20,7 +20,8 @@ export async function provisionPaidPurchase(id: string, environment: StripeEnv) 
     // A previous attempt may have persisted the identity before Stripe metadata failed.
     const stripe=createStripeClient(environment);
     await stripe.customers.update(String(payload['customerId']),{metadata:{userId:purchase.user_id}});
-    await stripe.subscriptions.update(String(payload['subscriptionId']),{metadata:{userId:purchase.user_id,organizationId:purchase.organization_id,checkoutId:purchase.id,publicPurchaseId:purchase.id}});
+    // Lifetime licenses are one-time payments: there is no Stripe subscription to tag.
+    if(String(payload['subscriptionId']).startsWith('sub_')) await stripe.subscriptions.update(String(payload['subscriptionId']),{metadata:{userId:purchase.user_id,organizationId:purchase.organization_id,checkoutId:purchase.id,publicPurchaseId:purchase.id}});
     return purchase;
   }
   const {data:claimed,error:claimError}=await supabaseAdmin.rpc('claim_public_purchase_provisioning',{_id:id});
@@ -50,7 +51,7 @@ export async function provisionPaidPurchase(id: string, environment: StripeEnv) 
     if(orgError||!organizationId)throw new Error('Não foi possível preparar a assistência.');
     const stripe=createStripeClient(environment);
     await stripe.customers.update(String(payload['customerId']),{metadata:{userId}});
-    await stripe.subscriptions.update(String(payload['subscriptionId']),{metadata:{userId,organizationId,checkoutId:purchase.id,publicPurchaseId:purchase.id}});
+    if(String(payload['subscriptionId']).startsWith('sub_')) await stripe.subscriptions.update(String(payload['subscriptionId']),{metadata:{userId,organizationId,checkoutId:purchase.id,publicPurchaseId:purchase.id}});
     const {error:saveError}=await supabaseAdmin.from('public_subscription_purchases').update({provisioning_until:null}).eq('id',id);
     if(saveError) throw saveError;
     return {...purchase,user_id:userId,organization_id:organizationId,invite_token_hash:inviteToken};

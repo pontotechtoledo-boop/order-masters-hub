@@ -3,13 +3,18 @@ export const subscriptionPlans = [
   { id: "pontotech_quarterly", name: "Trimestral", amount: 6990, interval: "month", frequency: 3, period: "a cada 3 meses", renewal: "Renovação a cada 3 meses" },
   { id: "pontotech_yearly", name: "Anual", amount: 29990, interval: "year", frequency: 1, period: "por ano", renewal: "Renovação a cada ano" },
 ] as const;
-export type PlanId = (typeof subscriptionPlans)[number]["id"];
+/** Pagamento único: acesso permanente, sem renovação. É a oferta vendida a novos clientes. */
+export const lifetimePlan = { id: "pontotech_lifetime", name: "Vitalício", amount: 12700, interval: null, frequency: 0, period: "pagamento único", renewal: "Sem mensalidade" } as const;
+export const allPlans = [...subscriptionPlans, lifetimePlan] as const;
+export type PlanId = (typeof allPlans)[number]["id"];
+export const LIFETIME_PERIOD_END = "2126-01-01T00:00:00.000Z";
+export const isLifetimePlan = (id: string | null | undefined) => id === lifetimePlan.id;
 export function selectedPlan(value: unknown): PlanId | undefined {
-  return subscriptionPlans.find(plan => plan.id === value)?.id;
+  return allPlans.find(plan => plan.id === value)?.id;
 }
 export const formatPlanPrice = (amount: number) => (amount / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 export function findPlan(id: string) {
-  const plan = subscriptionPlans.find(plan => plan.id === id);
+  const plan = allPlans.find(plan => plan.id === id);
   if (!plan) throw new Error("Plano inválido.");
   return plan;
 }

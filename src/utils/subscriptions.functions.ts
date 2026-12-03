@@ -38,10 +38,11 @@ export const createSubscriptionCheckout = createServerFn({ method: "POST" })
       const prices = await stripe.prices.list({ lookup_keys: [data.priceId] });
       const stripePrice = prices.data[0];
       const plan = findPlan(data.priceId);
-      if (!stripePrice || stripePrice.type !== "recurring" || !stripePrice.active) throw new Error("O preço deste plano ainda não está disponível neste ambiente.");
+      const lifetime = plan.interval === null;
+      if (!stripePrice || stripePrice.type !== (lifetime ? "one_time" : "recurring") || !stripePrice.active) throw new Error("O preço deste plano ainda não está disponível neste ambiente.");
       if (stripePrice.currency !== "brl" || stripePrice.unit_amount !== plan.amount) throw new Error("O preço deste plano não confere com o catálogo.");
       const recurring = stripePrice.recurring;
-      if (!recurring || recurring.interval !== plan.interval || recurring.interval_count !== plan.frequency) throw new Error("O ciclo deste plano não confere com o catálogo.");
+      if (!lifetime && (!recurring || recurring.interval !== plan.interval || recurring.interval_count !== plan.frequency)) throw new Error("O ciclo deste plano não confere com o catálogo.");
 
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const { data: intent, error } = await supabaseAdmin.rpc("reserve_subscription_checkout", { _organization_id: data.organizationId, _user_id: context.userId, _environment: data.environment, _price_id: data.priceId });
@@ -56,9 +57,10 @@ export const createSubscriptionCheckout = createServerFn({ method: "POST" })
       try {
         const { data: { user } } = await context.supabase.auth.getUser();
         const customerId = await resolveOrCreateCustomer(stripe, { ...(user?.email && { email: user.email }), userId: context.userId });
+        const metadata = { checkoutId: intent.id, userId: context.userId, organizationId: data.organizationId };
         const session = await stripe.checkout.sessions.create({
           line_items: [{ price: stripePrice.id, quantity: 1 }],
-          mode: "subscription",
+          mode: lifetime ? "payment" : "subscription",
           ui_mode: "embedded_page",
           return_url: "https://serviceproos.app/assinatura?session_id={CHECKOUT_SESSION_ID}", // fixed official destination
           locale: "pt-BR",
@@ -66,8 +68,10 @@ export const createSubscriptionCheckout = createServerFn({ method: "POST" })
           customer_update: { address: "auto" },
           billing_address_collection: "required",
           expires_at: Math.floor(Date.now() / 1000) + 1800,
-          metadata: { checkoutId: intent.id, userId: context.userId, organizationId: data.organizationId },
-          subscription_data: { metadata: { checkoutId: intent.id, userId: context.userId, organizationId: data.organizationId } },
+          metadata,
+          ...(lifetime
+            ? { payment_intent_data: { description: "Service Pro OS Vitalício", metadata } }
+            : { subscription_data: { metadata } }),
         });
         if (!session.client_secret) throw new Error("Não foi possível preparar o pagamento. Tente novamente.");
         const { error: saveError } = await supabaseAdmin.from("subscription_checkouts").update({ gateway_session_id: session.id }).eq("id", intent.id);
@@ -120,6 +124,7 @@ export const changeSubscriptionPlan = createServerFn({ method: "POST" })
   .handler(async ({ data, context }): Promise<PlanChangeResult> => {
     try {
       const plan = findPlan(data.priceId);
+      if (plan.interval === null) throw new Error("A licença vitalícia é comprada à parte, sem troca de ciclo.");
       const { data: member } = await context.supabase.from("organization_members").select("role").eq("organization_id", data.organizationId).eq("user_id", context.userId).eq("active", true).maybeSingle();
       if (!member || !["owner", "admin"].includes(member.role)) throw new Error("Somente o proprietário ou administrador pode alterar o plano.");
       const { data: subscription } = await context.supabase.from("subscriptions").select("gateway_subscription_id,price_id,status").eq("organization_id", data.organizationId).eq("environment", data.environment).order("created_at", { ascending: false }).limit(1).maybeSingle();
