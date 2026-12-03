@@ -13,6 +13,7 @@ export const purchaseInput = z.object({
 });
 
 export function paidPurchaseCanActivate(status: string, payload: Record<string, unknown>, now = Date.now()) {
+  if (payload['priceId'] === 'pontotech_lifetime' && payload['periodEnd'] === 'infinity') return status === 'paid' && payload['status'] === 'active';
   const end = typeof payload['periodEnd'] === 'string' ? Date.parse(payload['periodEnd']) : NaN;
   return status === 'paid' && ['active', 'trialing'].includes(String(payload['status'])) && end > now;
 }

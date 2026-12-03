@@ -14,7 +14,7 @@
 - Validate CPF/CNPJ in the shared registration helper and the Auth insert trigger, and copy identity only from supplied signup metadata; this prevents preset names and invalid documents.
 - Normalize signup emails and interpret Auth duplicate responses without exposing account lists; hosted Auth uniqueness remains the account boundary.
 - Public previews import only presentation modules and static data, never operational routes or loaders; the same sidebar serves paid and preview screens.
-- Public Stripe onboarding uses a private server-created purchase, verified invoice settlement and one-use email activation before account access; never attach a legacy customer by unauthenticated email match.
+- Public Stripe onboarding uses a private server-created purchase, verified invoice or one-time PaymentIntent settlement and one-use email activation before account access; never attach a legacy customer by unauthenticated email match.
 - Retry public-purchase Stripe identity binding even after local provisioning; activation uses the random Auth invite capability with a non-renewing expiry so partial failures and webhook retries stay recoverable.
 - Keep subscription rules in a shared domain module and enforce writes in database triggers; client UI is never an access boundary.
 - Derive operational write access only from the latest live paid subscription through organization_has_write_access, never legacy trial dates; keep the dashboard closed until billing is verified.
@@ -34,6 +34,8 @@
 - Share paper-size settings across OS and warranty printing so standard and thermal printers use the same document content.
 - Generate shareable order and warranty PDFs on demand in the browser with private photos; use native file sharing or downloads and recipient-specific WhatsApp notices, never claim wa.me attaches files or confirms delivery.
 - Derive the public SVG favicon from the login's wrench icon and reference it in the root head so the site icon matches the product identity.
-- Send purchase and renewal confirmations only from the verified Stripe invoice.paid handler after payment processing, using managed email and a payment-scoped idempotency key; replayed database events can retry failed email without extending access again.
-- Google and Meta purchase measurement use capability/auth-scoped checkout receipts verified against paid live Stripe invoices; region and current opt-out gates run before tag loading and event sending, and invoice IDs deduplicate reports without sharing customer identity.
+- Send purchase and renewal confirmations only from the verified Stripe settlement handler after payment processing, using managed email and a payment-scoped idempotency key; replayed database events can retry failed email without extending access again.
+- Google and Meta purchase measurement use capability/auth-scoped checkout receipts verified against paid live Stripe invoices or lifetime PaymentIntents; region and current opt-out gates run before tag loading and event sending, and payment-scoped IDs deduplicate reports without sharing customer identity.
 - Share the login presentation between root and legacy auth routes; keep the sales page independent so advertising destinations never become sign-in pages.
+
+- Represent lifetime periods with PostgreSQL infinity, never a distant expiry date; preserve event-bound refunds and service-role-only entitlement writes.

@@ -18,7 +18,7 @@ export function StripeEmbeddedCheckout({ organizationId, priceId, onError }: { o
     try {
       const result = await createSubscriptionCheckout({ data: { organizationId, priceId, environment: getStripeEnvironment(), returnUrl: `${window.location.origin}/assinatura?session_id={CHECKOUT_SESSION_ID}` } });
       if ('error' in result) throw new Error(result.error);
-      if (!result.clientSecret) throw new Error('O Stripe não retornou o formulário de pagamento.');
+      if (!result.clientSecret) throw new Error('Não foi possível preparar o formulário de pagamento.');
       sessionId.current = result.sessionId;
       return result.clientSecret;
     } catch (error) {

@@ -1,3 +1,9 @@
+## Oferta vitalícia — dezembro de 2026
+- [ ] Liberar compra única de R$ 127, com ativação segura, acesso permanente e revogação por reembolso.
+- [ ] Trocar chamadas comerciais e metadados para vitalício; aplicar amarelo com azul e branco.
+- [ ] Conferir Pix na conta Stripe, pagamento de teste, confirmação e acesso; publicação depende do usuário.
+- [ ] Entregar prompt da atualização; módulos mensais, cache, tutoriais e caixa avançado continuam futuros.
+
 # Roadmap PontoTech Toledo
 
 ## Validação geral solicitada em 13/11/2026

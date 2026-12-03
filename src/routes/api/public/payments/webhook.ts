@@ -134,7 +134,7 @@ async function normalizeEvent(event: { type: string; data: { object: Record<stri
 }
 
 type StripeClient = ReturnType<typeof createStripeClient>;
-type CheckoutSession = Awaited<ReturnType<StripeClient['checkout']['sessions']['retrieve']>>;
+type CheckoutSession = Omit<Awaited<ReturnType<StripeClient['checkout']['sessions']['retrieve']>>, 'lastResponse'>;
 // One-time lifetime license: the settled PaymentIntent stands in for a subscription id.
 async function lifetimeEvent(stripe: StripeClient, session: CheckoutSession, type: 'checkout.completed' | 'payment.revoked') {
   const paymentId = typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id;
@@ -142,10 +142,10 @@ async function lifetimeEvent(stripe: StripeClient, session: CheckoutSession, typ
   const items = await stripe.checkout.sessions.listLineItems(session.id, { limit: 1 });
   const price = items.data[0]?.price;
   const priceId = price?.lookup_key ?? price?.metadata['lovable_external_id'];
-  if (priceId !== lifetimePlan.id) return null;
+  if (priceId !== lifetimePlan.id || price?.currency !== 'brl' || price.unit_amount !== lifetimePlan.amount || session.amount_total !== lifetimePlan.amount || items.data[0]?.quantity !== 1) throw new Error('Pagamento vitalício não confere com o catálogo.');
   if (type === 'checkout.completed') {
     const payment = await stripe.paymentIntents.retrieve(paymentId);
-    if (payment.status !== 'succeeded') return null;
+    if (session.payment_status !== 'paid' || session.status !== 'complete' || payment.status !== 'succeeded' || payment.amount_received !== lifetimePlan.amount || payment.currency !== 'brl') return null;
   }
   const customerId = typeof session.customer === 'string' ? session.customer : session.customer?.id;
   return { type, invoiceId: type === 'checkout.completed' ? paymentId : undefined, publicPurchaseId: session.metadata?.['publicPurchaseId'], payload: {
@@ -160,7 +160,6 @@ async function stopOlderRenewals(environment: StripeEnv, organizationId: string)
   const { data: older } = await supabaseAdmin.from('subscriptions').select('gateway_subscription_id').eq('organization_id', organizationId).eq('environment', environment).like('gateway_subscription_id', 'sub_%').in('status', ['active', 'trialing', 'past_due']);
   const stripe = createStripeClient(environment);
   for (const row of older ?? []) {
-    try { if (row.gateway_subscription_id) await stripe.subscriptions.update(row.gateway_subscription_id, { cancel_at_period_end: true }); }
-    catch (error) { console.error('Falha ao encerrar renovação anterior', error); }
+    if (row.gateway_subscription_id) await stripe.subscriptions.update(row.gateway_subscription_id, { cancel_at_period_end: true });
   }
 }

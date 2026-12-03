@@ -7,7 +7,7 @@ export const subscriptionPlans = [
 export const lifetimePlan = { id: "pontotech_lifetime", name: "Vitalício", amount: 12700, interval: null, frequency: 0, period: "pagamento único", renewal: "Sem mensalidade" } as const;
 export const allPlans = [...subscriptionPlans, lifetimePlan] as const;
 export type PlanId = (typeof allPlans)[number]["id"];
-export const LIFETIME_PERIOD_END = "2126-01-01T00:00:00.000Z";
+export const LIFETIME_PERIOD_END = "infinity";
 export const isLifetimePlan = (id: string | null | undefined) => id === lifetimePlan.id;
 export function selectedPlan(value: unknown): PlanId | undefined {
   return allPlans.find(plan => plan.id === value)?.id;
@@ -27,6 +27,7 @@ export function isInRenewalGrace(subscription: { status: string; current_period_
 }
 export function hasPaidAccess(subscription: { status: string; current_period_end: string | null; first_failed_at?: string | null } | null, now = Date.now()) {
   if (!subscription) return false;
+  if (subscription.current_period_end === LIFETIME_PERIOD_END) return subscription.status === "active";
   if (subscription.status === "past_due") return Boolean(subscription.first_failed_at && now < Date.parse(subscription.first_failed_at) + 7 * 86400000);
   if (subscription.status === "canceled") return Boolean(subscription.current_period_end && Date.parse(subscription.current_period_end) > now);
   return ["active", "trialing"].includes(subscription.status) && Boolean(subscription.current_period_end && Date.parse(subscription.current_period_end) + RENEWAL_GRACE_MS > now);

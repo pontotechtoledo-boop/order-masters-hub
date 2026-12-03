@@ -11,9 +11,9 @@ function SubscriptionConfirmation({ name }: Props) {
       <Body style={styles.body}>
         <Container style={styles.container}>
           <Text style={styles.brand}>Service Pro OS</Text>
-          <Heading style={styles.heading}>Sua assinatura está atualizada</Heading>
+          <Heading style={styles.heading}>Seu acesso está confirmado</Heading>
           <Text style={styles.text}>{name ? `Olá, ${name}!` : 'Olá!'}</Text>
-          <Text style={styles.text}>Seu pagamento foi confirmado e sua assinatura foi atualizada.</Text>
+          <Text style={styles.text}>Seu pagamento foi confirmado e seu acesso foi atualizado.</Text>
           <Text style={styles.text}>Obrigado por usar o Service Pro OS e confiar no nosso sistema para cuidar da sua assistência técnica.</Text>
           <Text style={styles.text}>Faça o login no seu app de gestão através do link abaixo:</Text>
           <Button href="https://serviceproos.app" style={styles.button}>Acessar meu app de gestão</Button>
@@ -27,7 +27,7 @@ function SubscriptionConfirmation({ name }: Props) {
 
 export const template = {
   component: SubscriptionConfirmation,
-  subject: 'Pagamento confirmado — sua assinatura Service Pro OS está atualizada',
+  subject: 'Pagamento confirmado — seu acesso Service Pro OS está confirmado',
   displayName: 'Confirmação de compra e renovação',
   previewData: { name: 'Cristiano' },
 } satisfies TemplateEntry
