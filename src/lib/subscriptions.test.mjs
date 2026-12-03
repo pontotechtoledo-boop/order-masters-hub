@@ -1,6 +1,13 @@
 import { describe, expect, test } from "bun:test";
-import { findPlan, hasPaidAccess, isInRenewalGrace, selectedPlan, isDecemberOffer } from "./subscriptions";
+import { findPlan, hasPaidAccess, isInRenewalGrace, selectedPlan, isDecemberOffer, lifetimeNormalPrice, lifetimeDecemberSaving } from "./subscriptions";
 describe("Planos aprovados", () => {
+  test("preço normal informado é R$ 327", () => {
+    expect(lifetimeNormalPrice).toBe(32700);
+  });
+  test("condição de R$ 127 economiza R$ 200 sobre o normal previsto", () => {
+    expect(lifetimeDecemberSaving).toBe(20000);
+    expect(lifetimeNormalPrice - findPlan('pontotech_lifetime').amount).toBe(lifetimeDecemberSaving);
+  });
   test("destaque de dezembro não permanece em janeiro", () => {
     expect(isDecemberOffer(new Date("2026-12-03T22:21:00Z"))).toBe(true);
     expect(isDecemberOffer(new Date("2027-01-01T00:00:00Z"))).toBe(false);

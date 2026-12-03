@@ -1,6 +1,7 @@
 import { ArrowRight, BarChart3, Check, CircleDollarSign, ClipboardList, Clock3, Monitor, Package, ShieldCheck, Smartphone, TrendingUp, Users, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatPlanPrice, isDecemberOffer, lifetimePlan } from "@/lib/subscriptions";
+import { LifetimeOfferReference } from '@/components/lifetime-offer-reference';
 import screenVisaoGeral from "@/assets/screen-visao-geral.png";
 import screenNovaOs from "@/assets/screen-nova-os.png";
 import screenGarantia from "@/assets/screen-garantia.png";
@@ -80,6 +81,7 @@ export function LandingPage() {
         <p className="mt-4 max-w-xl text-base leading-7 text-brand-ink-muted">Fotos na entrada, OS organizada, garantia profissional e lucro sob controle. Comece a organizar o próximo atendimento — sem esperar o próximo prejuízo.</p>
         <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-semibold text-brand-ink-foreground"><span className="inline-flex items-center gap-2"><Monitor className="size-5 shrink-0"/>Computadores</span><span aria-hidden="true">+</span><span className="inline-flex items-center gap-2"><Smartphone className="size-5 shrink-0"/>Celulares</span><span className="w-full text-brand-ink-muted">Acesse pelo navegador no desktop ou smartphone, sem instalar.</span></p>
         <p className="mt-6 text-lg font-bold text-brand-ink-foreground">Todos os recursos por R$ 127,00. Pagamento único, acesso vitalício.</p>
+        <div className="text-brand-ink-foreground"><LifetimeOfferReference /></div>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row"><Button asChild size="lg" className="sales-cta h-12"><a href="/comprar">Garantir acesso vitalício <ArrowRight className="size-4" /></a></Button><Button asChild size="lg" variant="outline" className="h-12 bg-card"><a href="/conhecer">Acesse e conheça o sistema <ArrowRight className="size-4" /></a></Button></div>
         <p className="mt-5 flex items-center gap-2 text-sm font-bold text-brand-ink-foreground"><Users className="size-4 text-brand-highlight"/>+300 usuários ativos</p>
         <p className="mt-2 flex items-center gap-2 text-sm text-brand-ink-muted"><ShieldCheck className="size-4 text-brand-highlight"/>7 dias de garantia ou seu dinheiro de volta · Pagamento seguro</p>
@@ -154,6 +156,7 @@ export function LandingPage() {
             {plan.featured && <span className="sales-badge absolute -top-3 left-6 rounded-full px-3 py-1 text-xs font-bold">{isDecemberOffer() ? 'Condição especial de dezembro' : 'Acesso vitalício'}</span>}
             <h3 className="font-display text-xl font-bold">{plan.name}</h3><p className="mt-2 text-sm text-muted-foreground">{plan.detail}</p>
             <p className="mt-6"><span className="font-display text-3xl font-extrabold">{plan.price}</span><span className="text-sm text-muted-foreground">{plan.period}</span></p>
+            <LifetimeOfferReference />
             <p className="mt-3 text-xs leading-5 text-muted-foreground">{plan.equivalent}</p><p className="mt-6 font-semibold">Incluído neste plano</p><ul className="mt-4 grid gap-3 text-sm text-muted-foreground">{included.map((benefit) => <li key={benefit} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" /><span>{benefit}</span></li>)}</ul><div className="h-7" />
             <Button asChild variant={plan.featured ? "default" : "outline"} className="sales-cta mt-auto w-full gap-2 self-end"><a href={`/comprar?plano=${plan.id}`}>Comprar sistema vitalício <ArrowRight className="size-4" /></a></Button>
             

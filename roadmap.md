@@ -3,7 +3,7 @@
 - [x] Trocar chamadas comerciais e metadados para vitalício; aplicar amarelo com azul e branco. Landing, compra e prévia conferidas em 393px e 1280px, sem erros ou corte horizontal.
 - [x] Destacar dezembro sem desconto inventado; remover destaque automaticamente em janeiro, mantendo preço. 31 testes de planos, compra e pagamentos passaram; atualização automática sem erros.
 - [x] Registrar roteiro da atualização em .lovable/reviews/lifetime-update.md; módulos mensais, cache, tutoriais e caixa avançado continuam futuros e fora desta retomada.
-- [ ] Exibir preço de referência real — aguarda resposta do proprietário sobre valor normal e se já foi praticado; não inventar preço anterior.
+- [x] Exibir R$ 327 como preço normal previsto e economia de R$ 200 na condição de dezembro, na landing, compra e prévia; preço anterior praticado não confirmado, sem alegar histórico nem mudar cobrança.
 - [ ] Liberar Pix — configuração real consultada: pix.available=false; depende de aprovação/disponibilidade da Stripe, não de habilitar texto no site.
 - [ ] Publicar oferta e sincronizar preço de R$ 127 para vendas reais — preço one_time de 12700 BRL confirmado nos testes, ainda ausente no catálogo live; depende da publicação pelo proprietário.
 - [ ] Validar pagamento completo, ativação por e-mail, acesso e reembolso vitalício — preview usa pagamento live e o preço ainda não foi sincronizado; nenhuma cobrança criada nesta retomada.

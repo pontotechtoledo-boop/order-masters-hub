@@ -11,6 +11,9 @@ export const LIFETIME_PERIOD_END = "infinity";
 export const isLifetimePlan = (id: string | null | undefined) => id === lifetimePlan.id;
 /** December messaging is seasonal only; it never changes the checkout amount. */
 export const isDecemberOffer = (now = new Date()) => now.getUTCMonth() === 11;
+/** Planned normal price, not a claim about a previously charged price. */
+export const lifetimeNormalPrice = 32700;
+export const lifetimeDecemberSaving = lifetimeNormalPrice - lifetimePlan.amount;
 export function selectedPlan(value: unknown): PlanId | undefined {
   return allPlans.find(plan => plan.id === value)?.id;
 }
