@@ -5,10 +5,10 @@ import { SubscriptionPage, billingQueryOptions } from "@/components/subscription
 
 export const Route = createFileRoute("/_authenticated/assinatura")({staticData:{sitemap:false},
   head: () => ({ meta: [
-    { title: "Minha assinatura | Service Pro OS" },
-    { name: "description", content: "Contrate e gerencie sua assinatura Service Pro OS: mensal, trimestral ou anual." },
-    { property: "og:title", content: "Assinatura Service Pro OS" },
-    { property: "og:description", content: "Escolha o plano da sua assistência técnica e acompanhe suas cobranças." },
+    { title: "Minha licença | Service Pro OS" },
+    { name: "description", content: "Consulte sua licença vitalícia Service Pro OS, seus comprovantes de pagamento e gerencie a cobrança." },
+    { property: "og:title", content: "Minha licença Service Pro OS" },
+    { property: "og:description", content: "Acesso vitalício com pagamento único, comprovantes e gestão de cobrança." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),

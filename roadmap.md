@@ -1,4 +1,5 @@
 ## Oferta vitalícia — dezembro de 2026
+- [x] Tela interna passa a ser “Minha licença”: removidos o título “Assinatura”, a coluna “Plano atual” e os nomes Mensal/Trimestral/Anual; permanecem situação, comprovantes, “Gerenciar cobrança” para períodos já pagos e a oferta vitalícia. Conferido no celular e no computador.
 - [x] Implementar compra única de R$ 127, ativação segura, acesso permanente e revogação por reembolso; funções do banco reconhecem o vitalício. Validação completa de pagamento continua separada abaixo.
 - [x] Trocar chamadas comerciais e metadados para vitalício; aplicar amarelo com azul e branco. Landing, compra e prévia conferidas em 393px e 1280px, sem erros ou corte horizontal.
 - [x] Destacar dezembro sem desconto inventado; remover destaque automaticamente em janeiro, mantendo preço. 31 testes de planos, compra e pagamentos passaram; atualização automática sem erros.
