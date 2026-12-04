@@ -140,7 +140,7 @@ export function LandingPage() {
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
           {[
             { src: screenVisaoGeral, alt: "Tela de visão geral do Service Pro OS com faturamento do dia e acesso rápido às áreas", title: "Visão geral do seu dia", desc: "Faturamento, despesas e acesso rápido a cada área assim que você entra." },
-            { src: screenNovaOs, alt: "Abertura de ordem de serviço em passos: cliente, aparelho e defeito, peças e valores", title: "Nova OS em passos guiados", desc: "Cliente, aparelho com checklist e fotos, peças e valores — sem se perder no caminho." },
+            { src: screenNovaOs, alt: "Lista de ordens de serviço com cliente, aparelho, status e valores", title: "Ordens de serviço com valores", desc: "Cliente, aparelho com checklist e fotos, peças e valores — sem se perder no caminho." },
             { src: screenGarantia, alt: "Emissão de garantia vinculada ao número da ordem de serviço", title: "Garantia ligada à OS", desc: "O número da garantia acompanha a ordem e o certificado sai pronto para imprimir ou enviar." },
             { src: screenDash, alt: "Dashboard com indicadores da assistência", title: "Dashboard de resultados", desc: "Indicadores de ordens, vendas e faturamento para decidir com números." },
             { src: screenBanc, alt: "Bancada com aparelhos em atendimento por etapa", title: "Bancada organizada", desc: "Veja cada aparelho por etapa: recebido, em análise, aguardando peça e pronto." },
