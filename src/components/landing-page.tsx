@@ -99,6 +99,29 @@ export function LandingPage() {
 
     <section id="acesse-e-conheca" className="border-y bg-accent py-10 sm:py-14"><div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 sm:px-8 md:flex-row md:items-center md:justify-between"><div><p className="text-xs font-bold uppercase text-primary">Antes de comprar</p><h2 className="mt-2 font-display text-3xl font-bold">Acesse e conheça</h2><p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">Veja a visão geral e as áreas do sistema. Sem e-mail, sem cadastro. Quando decidir começar, garanta sua licença vitalícia.</p></div><Button asChild size="lg" className="shrink-0"><a href="/conhecer">Conhecer o sistema <ArrowRight className="size-4"/></a></Button></div></section>
 
+    <section id="por-dentro" className="py-16 sm:py-20">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto max-w-2xl text-center"><p className="text-sm font-bold uppercase tracking-widest text-primary">Por dentro do sistema</p><h2 className="mt-3 font-display text-3xl font-extrabold sm:text-4xl">Veja como é trabalhar com o Service Pro OS</h2><p className="mt-4 leading-7 text-muted-foreground">Telas reais do sistema: da bancada ao relatório de lucro, conheça cada área antes de comprar.</p></div>
+        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          {[
+            { src: screenVisaoGeral, alt: "Tela de visão geral do Service Pro OS com faturamento do dia e acesso rápido às áreas", title: "Visão geral do seu dia", desc: "Faturamento, despesas e acesso rápido a cada área assim que você entra." },
+            { src: screenNovaOs, alt: "Lista de ordens de serviço com cliente, aparelho, status e valores", title: "Ordens de serviço com valores", desc: "Cliente, aparelho com checklist e fotos, peças e valores — sem se perder no caminho." },
+            { src: screenGarantia, alt: "Emissão de garantia vinculada ao número da ordem de serviço", title: "Garantia ligada à OS", desc: "O número da garantia acompanha a ordem e o certificado sai pronto para imprimir ou enviar." },
+            { src: screenDash, alt: "Dashboard com indicadores da assistência", title: "Dashboard de resultados", desc: "Indicadores de ordens, vendas e faturamento para decidir com números." },
+            { src: screenBanc, alt: "Bancada com aparelhos em atendimento por etapa", title: "Bancada organizada", desc: "Veja cada aparelho por etapa: recebido, em análise, aguardando peça e pronto." },
+            { src: screenCli, alt: "Cadastro e busca de clientes", title: "Clientes e histórico", desc: "Busque por nome ou CPF e encontre ordens e garantias de cada cliente." },
+            { src: screenEst, alt: "Controle de estoque de peças e produtos", title: "Estoque sob controle", desc: "Entradas, saídas e peças usadas nas ordens, com custo e preço de venda." },
+            { src: screenFin, alt: "Financeiro e vendas no PDV", title: "Vendas e financeiro", desc: "Registre vendas no PDV e acompanhe as receitas dos serviços finalizados." },
+            { src: screenDesp, alt: "Registro de despesas da assistência", title: "Despesas da empresa", desc: "Aluguel, peças, contas: tudo registrado para saber o que sobra no fim do mês." },
+            { src: screenRel, alt: "Relatório gerencial com lucro líquido", title: "Relatórios com lucro", desc: "Filtre por período e veja receitas, custos, despesas e lucro líquido." },
+          ].map((shot) => <figure key={shot.title} className="overflow-hidden rounded-lg border bg-card shadow-lg">
+            <img src={shot.src} alt={shot.alt} loading="lazy" className="aspect-[8/5] w-full object-cover object-top" />
+            <figcaption className="p-5"><h3 className="font-display text-lg font-bold">{shot.title}</h3><p className="mt-1 text-sm leading-6 text-muted-foreground">{shot.desc}</p></figcaption>
+          </figure>)}
+        </div>
+      </div>
+    </section>
+
     <section id="problema" className="scroll-mt-24 py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mx-auto max-w-2xl text-center"><p className="text-sm font-bold uppercase tracking-widest text-primary">O problema de verdade</p><h2 className="mt-3 font-display text-3xl font-extrabold sm:text-4xl">Você conserta bem. O que cansa é o resto.</h2><p className="mt-4 leading-7 text-muted-foreground">Aparelho trocado, peça que some, cliente dizendo que o defeito não existia, mês fechado sem saber se sobrou dinheiro. É isso que o Service Pro OS resolve.</p></div>
@@ -134,28 +157,6 @@ export function LandingPage() {
       </div>
     </section>
 
-    <section id="por-dentro" className="py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="mx-auto max-w-2xl text-center"><p className="text-sm font-bold uppercase tracking-widest text-primary">Por dentro do sistema</p><h2 className="mt-3 font-display text-3xl font-extrabold sm:text-4xl">Veja como é trabalhar com o Service Pro OS</h2><p className="mt-4 leading-7 text-muted-foreground">Telas reais do sistema: da bancada ao relatório de lucro, conheça cada área antes de comprar.</p></div>
-        <div className="mt-10 grid gap-6 lg:grid-cols-3">
-          {[
-            { src: screenVisaoGeral, alt: "Tela de visão geral do Service Pro OS com faturamento do dia e acesso rápido às áreas", title: "Visão geral do seu dia", desc: "Faturamento, despesas e acesso rápido a cada área assim que você entra." },
-            { src: screenNovaOs, alt: "Lista de ordens de serviço com cliente, aparelho, status e valores", title: "Ordens de serviço com valores", desc: "Cliente, aparelho com checklist e fotos, peças e valores — sem se perder no caminho." },
-            { src: screenGarantia, alt: "Emissão de garantia vinculada ao número da ordem de serviço", title: "Garantia ligada à OS", desc: "O número da garantia acompanha a ordem e o certificado sai pronto para imprimir ou enviar." },
-            { src: screenDash, alt: "Dashboard com indicadores da assistência", title: "Dashboard de resultados", desc: "Indicadores de ordens, vendas e faturamento para decidir com números." },
-            { src: screenBanc, alt: "Bancada com aparelhos em atendimento por etapa", title: "Bancada organizada", desc: "Veja cada aparelho por etapa: recebido, em análise, aguardando peça e pronto." },
-            { src: screenCli, alt: "Cadastro e busca de clientes", title: "Clientes e histórico", desc: "Busque por nome ou CPF e encontre ordens e garantias de cada cliente." },
-            { src: screenEst, alt: "Controle de estoque de peças e produtos", title: "Estoque sob controle", desc: "Entradas, saídas e peças usadas nas ordens, com custo e preço de venda." },
-            { src: screenFin, alt: "Financeiro e vendas no PDV", title: "Vendas e financeiro", desc: "Registre vendas no PDV e acompanhe as receitas dos serviços finalizados." },
-            { src: screenDesp, alt: "Registro de despesas da assistência", title: "Despesas da empresa", desc: "Aluguel, peças, contas: tudo registrado para saber o que sobra no fim do mês." },
-            { src: screenRel, alt: "Relatório gerencial com lucro líquido", title: "Relatórios com lucro", desc: "Filtre por período e veja receitas, custos, despesas e lucro líquido." },
-          ].map((shot) => <figure key={shot.title} className="overflow-hidden rounded-lg border bg-card shadow-lg">
-            <img src={shot.src} alt={shot.alt} loading="lazy" className="aspect-[8/5] w-full object-cover object-top" />
-            <figcaption className="p-5"><h3 className="font-display text-lg font-bold">{shot.title}</h3><p className="mt-1 text-sm leading-6 text-muted-foreground">{shot.desc}</p></figcaption>
-          </figure>)}
-        </div>
-      </div>
-    </section>
 
     <section className="py-12"><div className="mx-auto max-w-5xl px-5 sm:px-8"><div className="sales-violet-card grid gap-5 rounded-lg border-2 p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center"><div className="min-w-0"><p className="sales-violet-text text-sm font-bold uppercase">Cada OS sem registro é um risco</p><h2 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">Comece o próximo atendimento já organizado.</h2><p className="mt-2 text-sm leading-6 text-muted-foreground">Fotos na entrada, senha do aparelho, garantia em PDF e aviso pelo WhatsApp em poucos cliques.</p></div><Button asChild size="lg" className="sales-violet-band h-12 shrink-0"><a href="/comprar">Comprar agora <ArrowRight className="size-4" /></a></Button></div></div></section>
 
