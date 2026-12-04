@@ -2,16 +2,16 @@ import { ArrowRight, BarChart3, Check, CircleDollarSign, ClipboardList, Clock3, 
 import { Button } from "@/components/ui/button";
 import { formatPlanPrice, isDecemberOffer, lifetimePlan } from "@/lib/subscriptions";
 import { LifetimeOfferReference } from '@/components/lifetime-offer-reference';
-import screenVisaoGeral from "@/assets/screen-visao-geral.png";
-import screenNovaOs from "@/assets/screen-nova-os.png";
-import screenGarantia from "@/assets/screen-garantia.png";
-import screenDash from "@/assets/screen-02-dashboard.png";
-import screenBanc from "@/assets/screen-03-bancada.png";
-import screenCli from "@/assets/screen-05-clientes.png";
-import screenEst from "@/assets/screen-07-estoque.png";
-import screenFin from "@/assets/screen-08-financeiro-vendas.png";
-import screenDesp from "@/assets/screen-09-despesas.png";
-import screenRel from "@/assets/screen-10-relatorios.png";
+import screenVisaoGeral from "@/assets/screen-visao-geral.webp";
+import screenNovaOs from "@/assets/screen-nova-os.webp";
+import screenGarantia from "@/assets/screen-garantia.webp";
+import screenDash from "@/assets/screen-02-dashboard.webp";
+import screenBanc from "@/assets/screen-03-bancada.webp";
+import screenCli from "@/assets/screen-05-clientes.webp";
+import screenEst from "@/assets/screen-07-estoque.webp";
+import screenFin from "@/assets/screen-08-financeiro-vendas.webp";
+import screenDesp from "@/assets/screen-09-despesas.webp";
+import screenRel from "@/assets/screen-10-relatorios.webp";
 
 export function LandingPage() {
   const goToSignup = () => { document.getElementById("planos")?.scrollIntoView({ behavior: "smooth" }); };
@@ -72,7 +72,7 @@ export function LandingPage() {
     </header>
 
     <section className="sales-hero relative overflow-hidden">
-      <img src={screenVisaoGeral} alt="Visão geral do Service Pro OS" className="absolute inset-0 h-full w-full object-cover object-top" />
+      <img src={screenVisaoGeral} fetchPriority="high" alt="Visão geral do Service Pro OS" className="absolute inset-0 h-full w-full object-cover object-top" />
       <div className="sales-hero-shade absolute inset-0" />
       <div className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
         <p className="sales-badge mb-4 inline-block rounded-full px-3 py-1 text-xs font-bold sm:text-sm">NÃO DEIXE MAIS UM ATENDIMENTO SEM REGISTRO.</p>
