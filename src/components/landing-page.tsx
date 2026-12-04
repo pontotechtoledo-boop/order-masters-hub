@@ -88,6 +88,15 @@ export function LandingPage() {
       </div>
     </section>
 
+    <section aria-labelledby="vitalicio-vs-mensal" className="sales-violet-band py-12 sm:py-16"><div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
+      <div className="min-w-0"><p className="text-sm font-bold uppercase tracking-widest opacity-80">Chega de mensalidade</p><h2 id="vitalicio-vs-mensal" className="mt-3 font-display text-3xl font-extrabold sm:text-4xl">Pague uma vez. Use todos os dias.</h2><p className="mt-4 max-w-xl leading-7 opacity-90">Enquanto outros sistemas cobram todo mês, no Service Pro OS você paga {formatPlanPrice(lifetimePlan.amount)} uma única vez e o sistema é seu.</p><Button asChild size="lg" className="sales-cta mt-7 h-12"><a href="/comprar">Quero o sistema vitalício <ArrowRight className="size-4" /></a></Button></div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="rounded-lg border border-current/20 p-5 opacity-80"><p className="text-sm font-bold uppercase">Mensalidade de R$ 29,90</p><p className="mt-3 font-display text-3xl font-extrabold line-through">R$ 358,80</p><p className="mt-2 text-sm">em 12 meses — e continua cobrando.</p></div>
+        <div className="rounded-lg bg-card p-5 text-card-foreground shadow-xl"><p className="sales-violet-text text-sm font-bold uppercase">Service Pro OS vitalício</p><p className="mt-3 font-display text-3xl font-extrabold">{formatPlanPrice(lifetimePlan.amount)}</p><p className="mt-2 text-sm text-muted-foreground">uma única vez, sem renovação automática.</p></div>
+        <ul className="grid gap-2 text-sm sm:col-span-2">{["Sem boleto todo mês","Acesso pelo celular e computador","7 dias de garantia ou seu dinheiro de volta"].map((t) => <li key={t} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0" />{t}</li>)}</ul>
+      </div>
+    </div></section>
+
     <section id="acesse-e-conheca" className="border-y bg-accent py-10 sm:py-14"><div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 sm:px-8 md:flex-row md:items-center md:justify-between"><div><p className="text-xs font-bold uppercase text-primary">Antes de comprar</p><h2 className="mt-2 font-display text-3xl font-bold">Acesse e conheça</h2><p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">Veja a visão geral e as áreas do sistema. Sem e-mail, sem cadastro. Quando decidir começar, garanta sua licença vitalícia.</p></div><Button asChild size="lg" className="shrink-0"><a href="/conhecer">Conhecer o sistema <ArrowRight className="size-4"/></a></Button></div></section>
 
     <section id="problema" className="scroll-mt-24 py-16 sm:py-20">
@@ -147,6 +156,8 @@ export function LandingPage() {
         </div>
       </div>
     </section>
+
+    <section className="py-12"><div className="mx-auto max-w-5xl px-5 sm:px-8"><div className="sales-violet-card grid gap-5 rounded-lg border-2 p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center"><div className="min-w-0"><p className="sales-violet-text text-sm font-bold uppercase">Cada OS sem registro é um risco</p><h2 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">Comece o próximo atendimento já organizado.</h2><p className="mt-2 text-sm leading-6 text-muted-foreground">Fotos na entrada, senha do aparelho, garantia em PDF e aviso pelo WhatsApp em poucos cliques.</p></div><Button asChild size="lg" className="sales-violet-band h-12 shrink-0"><a href="/comprar">Comprar agora <ArrowRight className="size-4" /></a></Button></div></div></section>
 
     <section id="planos" className="scroll-mt-24 border-y bg-muted/30 py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
