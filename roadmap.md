@@ -201,3 +201,8 @@
 - [ ] Confirmar compra aprovada e recebimento do primeiro acesso — depende de compra de teste na Hotmart
 - [x] Verificar endereço publicado da Hotmart — GET 200 e resposta de saúde correta
 - [ ] Realizar teste originado na Hotmart e conferir processamento — depende de envio pelo painel Hotmart e e-mail de teste acessível ao usuário; nenhum evento Hotmart registrado na consulta atual
+
+## Emissão de OS e garantia (04/12/2026)
+- [x] Adicionar retorno visível ao sistema na tela de impressão/PDF, inclusive no celular
+- [x] Permitir abrir a emissão de garantia da OS dentro da janela do documento
+- [x] Validar o fluxo autenticado no computador e no celular
