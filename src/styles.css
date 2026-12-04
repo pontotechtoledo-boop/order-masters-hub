@@ -110,6 +110,7 @@ button, [role="button"] {
 .sales-hero { min-height: 520px; }
 @media (max-width: 767px) {
   .sales-hero { min-height: 0; }
+  .sales-hero-shade { background: oklch(.22 .06 248 / .97); }
 }
 :root { --sales-accent: oklch(.88 .18 92); --sales-accent-foreground: var(--foreground); --sales-accent-hover: oklch(.82 .17 87); --sales-accent-shadow: 0 10px 28px oklch(.6 .12 88 / .25); }
 :root { --sales-violet: oklch(.47 .2 292); --sales-violet-deep: oklch(.32 .16 292); --sales-violet-foreground: oklch(.99 0 0); --sales-violet-soft: oklch(.95 .04 292); --sales-violet-gradient: linear-gradient(120deg, var(--sales-violet-deep), var(--sales-violet)); }
@@ -119,4 +120,5 @@ button, [role="button"] {
 .sales-strip { background: var(--sales-accent); color: var(--sales-accent-foreground); }
 .sales-badge { background: var(--sales-accent); color: var(--sales-accent-foreground); }
 .sales-cta { background: var(--sales-accent); color: var(--sales-accent-foreground); box-shadow: var(--sales-accent-shadow); }
+.sales-price { color: var(--sales-accent); }
 .sales-cta:hover { background: var(--sales-accent-hover); }

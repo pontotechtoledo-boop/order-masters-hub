@@ -1,6 +1,6 @@
 import { ArrowRight, BarChart3, Check, CircleDollarSign, ClipboardList, Clock3, Monitor, Package, ShieldCheck, Smartphone, TrendingUp, Users, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { formatPlanPrice, isDecemberOffer, lifetimePlan } from "@/lib/subscriptions";
+import { formatPlanPrice, isDecemberOffer, lifetimeDecemberSaving, lifetimeNormalPrice, lifetimePlan } from "@/lib/subscriptions";
 import { LifetimeOfferReference } from '@/components/lifetime-offer-reference';
 import screenVisaoGeral from "@/assets/screen-visao-geral.webp";
 import screenNovaOs from "@/assets/screen-nova-os.webp";
@@ -14,7 +14,7 @@ import screenDesp from "@/assets/screen-09-despesas.webp";
 import screenRel from "@/assets/screen-10-relatorios.webp";
 
 export function LandingPage() {
-  const goToSignup = () => { document.getElementById("planos")?.scrollIntoView({ behavior: "smooth" }); };
+  const goToSignup = () => { window.location.href = "/comprar"; };
   const goToLogin = (source: "header" | "rodape" = "header") => {
     window.__lovableEvents?.track?.("project.landing_login_clicked", { source });
     window.location.href = "/";
@@ -72,19 +72,20 @@ export function LandingPage() {
     </header>
 
     <section className="sales-hero relative overflow-hidden">
-      <img src={screenVisaoGeral} fetchPriority="high" alt="Visão geral do Service Pro OS" className="absolute inset-0 h-full w-full object-cover object-top" />
+      <img src={screenVisaoGeral} fetchPriority="high" alt="Visão geral do Service Pro OS" className="absolute hidden md:block inset-0 h-full w-full object-cover object-top" />
       <div className="sales-hero-shade absolute inset-0" />
       <div className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
         <p className="sales-badge mb-4 inline-block rounded-full px-3 py-1 text-xs font-bold sm:text-sm">NÃO DEIXE MAIS UM ATENDIMENTO SEM REGISTRO.</p>
-        <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-tight text-brand-ink-foreground sm:text-5xl">Service Pro OS</h1>
-        <p className="mt-5 max-w-xl text-xl font-semibold leading-8 text-brand-ink-foreground">Sua bancada precisa de consertos. Sua gestão, de controle.</p>
-        <p className="mt-4 max-w-xl text-base leading-7 text-brand-ink-muted">Fotos na entrada, OS organizada, garantia profissional e lucro sob controle. Comece a organizar o próximo atendimento — sem esperar o próximo prejuízo.</p>
-        <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-semibold text-brand-ink-foreground"><span className="inline-flex items-center gap-2"><Monitor className="size-5 shrink-0"/>Computadores</span><span aria-hidden="true">+</span><span className="inline-flex items-center gap-2"><Smartphone className="size-5 shrink-0"/>Celulares</span><span className="w-full text-brand-ink-muted">Acesse pelo navegador no desktop ou smartphone, sem instalar.</span></p>
-        <p className="mt-6 text-lg font-bold text-brand-ink-foreground">Todos os recursos por R$ 127,00. Pagamento único, acesso vitalício.</p>
-        <div className="text-brand-ink-foreground"><LifetimeOfferReference /></div>
+        <h1 className="max-w-3xl font-display text-3xl font-extrabold leading-tight text-brand-ink-foreground sm:text-5xl">Sua bancada precisa de consertos. Sua gestão, de controle.</h1>
+        <p className="mt-4 max-w-xl text-base leading-7 text-brand-ink-muted">OS com fotos, garantia em PDF e lucro sob controle — no celular ou computador.</p>
+        <div className="mt-6 flex flex-wrap items-end gap-x-3 gap-y-1">
+          {isDecemberOffer() && <span className="text-lg font-semibold text-brand-ink-muted line-through">{formatPlanPrice(lifetimeNormalPrice)}</span>}
+          <span className="font-display text-5xl font-extrabold leading-none sales-price">{formatPlanPrice(lifetimePlan.amount)}</span>
+          <span className="pb-1 text-sm font-semibold text-brand-ink-foreground">pagamento único · acesso vitalício</span>
+        </div>
+        {isDecemberOffer() && <p className="mt-2 text-sm font-semibold text-brand-ink-foreground">Preço normal previsto {formatPlanPrice(lifetimeNormalPrice)} · economize {formatPlanPrice(lifetimeDecemberSaving)} em dezembro</p>}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row"><Button asChild size="lg" className="sales-cta h-12"><a href="/comprar">Garantir acesso vitalício <ArrowRight className="size-4" /></a></Button><Button asChild size="lg" variant="outline" className="h-12 bg-card"><a href="/conhecer">Acesse e conheça o sistema <ArrowRight className="size-4" /></a></Button></div>
-        <p className="mt-5 flex items-center gap-2 text-sm font-bold text-brand-ink-foreground"><Users className="size-4 text-brand-highlight"/>+300 usuários ativos</p>
-        <p className="mt-2 flex items-center gap-2 text-sm text-brand-ink-muted"><ShieldCheck className="size-4 text-brand-highlight"/>7 dias de garantia ou seu dinheiro de volta · Pagamento seguro</p>
+        <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-semibold text-brand-ink-foreground"><span className="inline-flex items-center gap-2"><Users className="size-4 text-brand-highlight"/>+300 usuários ativos</span><span className="inline-flex items-center gap-2"><ShieldCheck className="size-4 text-brand-highlight"/>7 dias de garantia</span></p>
       </div>
     </section>
 
