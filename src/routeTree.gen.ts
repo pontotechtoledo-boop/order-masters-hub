@@ -25,6 +25,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermosRouteImport } from './routes/termos'
 import { Route as AuthenticatedAssinaturaRouteImport } from './routes/_authenticated/assinatura'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AcompanharTokenRouteImport } from './routes/acompanhar.$token'
 import { Route as OrcamentoTokenRouteImport } from './routes/orcamento.$token'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
@@ -110,6 +111,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AcompanharTokenRoute = AcompanharTokenRouteImport.update({
+  id: '/acompanhar/$token',
+  path: '/acompanhar/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OrcamentoTokenRoute = OrcamentoTokenRouteImport.update({
   id: '/orcamento/$token',
   path: '/orcamento/$token',
@@ -154,6 +160,7 @@ export interface FileRoutesByFullPath {
   '/termos': typeof TermosRoute
   '/assinatura': typeof AuthenticatedAssinaturaRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/acompanhar/$token': typeof AcompanharTokenRoute
   '/orcamento/$token': typeof OrcamentoTokenRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -176,6 +183,7 @@ export interface FileRoutesByTo {
   '/termos': typeof TermosRoute
   '/assinatura': typeof AuthenticatedAssinaturaRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/acompanhar/$token': typeof AcompanharTokenRoute
   '/orcamento/$token': typeof OrcamentoTokenRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -200,6 +208,7 @@ export interface FileRoutesById {
   '/termos': typeof TermosRoute
   '/_authenticated/assinatura': typeof AuthenticatedAssinaturaRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/acompanhar/$token': typeof AcompanharTokenRoute
   '/orcamento/$token': typeof OrcamentoTokenRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -224,6 +233,7 @@ export interface FileRouteTypes {
     | '/termos'
     | '/assinatura'
     | '/dashboard'
+    | '/acompanhar/$token'
     | '/orcamento/$token'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
@@ -246,6 +256,7 @@ export interface FileRouteTypes {
     | '/termos'
     | '/assinatura'
     | '/dashboard'
+    | '/acompanhar/$token'
     | '/orcamento/$token'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
@@ -269,6 +280,7 @@ export interface FileRouteTypes {
     | '/termos'
     | '/_authenticated/assinatura'
     | '/_authenticated/dashboard'
+    | '/acompanhar/$token'
     | '/orcamento/$token'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
@@ -291,6 +303,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermosRoute: typeof TermosRoute
+  AcompanharTokenRoute: typeof AcompanharTokenRoute
   OrcamentoTokenRoute: typeof OrcamentoTokenRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
@@ -412,6 +425,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/acompanhar/$token': {
+      id: '/acompanhar/$token'
+      path: '/acompanhar/$token'
+      fullPath: '/acompanhar/$token'
+      preLoaderRoute: typeof AcompanharTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/orcamento/$token': {
       id: '/orcamento/$token'
       path: '/orcamento/$token'
@@ -478,6 +498,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermosRoute: TermosRoute,
+  AcompanharTokenRoute: AcompanharTokenRoute,
   OrcamentoTokenRoute: OrcamentoTokenRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,

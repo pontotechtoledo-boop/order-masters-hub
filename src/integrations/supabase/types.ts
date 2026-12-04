@@ -575,6 +575,46 @@ export type Database = {
           },
         ]
       }
+      order_tracking_links: {
+        Row: {
+          created_at: string
+          id: string
+          order_id: string
+          organization_id: string
+          token: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          order_id: string
+          organization_id: string
+          token?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_id?: string
+          organization_id?: string
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_tracking_links_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "service_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_tracking_links_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       organization_members: {
         Row: {
           active: boolean
@@ -1470,6 +1510,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      create_order_tracking_link: {
+        Args: { _order_id: string }
+        Returns: string
+      }
       create_pos_sale: {
         Args: {
           _customer_id: string
@@ -1612,6 +1656,7 @@ export type Database = {
       }
       public_purchase_owned_user: { Args: { _id: string }; Returns: string }
       read_order_quote: { Args: { _token: string }; Returns: Json }
+      read_order_tracking: { Args: { _token: string }; Returns: Json }
       record_public_purchase_payment: {
         Args: {
           _environment: string

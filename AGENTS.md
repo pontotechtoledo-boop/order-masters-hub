@@ -42,3 +42,4 @@
 - Derive seasonal December messaging from the shared UTC calendar helper, without changing checkout prices; this prevents stale seasonal claims in January.
 - Share lifetime reference-price presentation across sales, purchase and preview screens; distinguish a planned normal price from historical pricing to avoid unverified discount claims.
 - Lifetime checkout restricts methods to card (incl. Google/Apple Pay wallets) and Pix; owner chose exactly these.
+- Public order tracking uses one random capability token per order (order_tracking_links) read via read_order_tracking, exposing only company, OS number, device and status stage; never customer personal data.
