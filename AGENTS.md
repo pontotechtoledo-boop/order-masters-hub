@@ -41,3 +41,4 @@
 - Represent lifetime periods with PostgreSQL infinity, never a distant expiry date; preserve event-bound refunds and service-role-only entitlement writes.
 - Derive seasonal December messaging from the shared UTC calendar helper, without changing checkout prices; this prevents stale seasonal claims in January.
 - Share lifetime reference-price presentation across sales, purchase and preview screens; distinguish a planned normal price from historical pricing to avoid unverified discount claims.
+- Lifetime checkout restricts methods to card (incl. Google/Apple Pay wallets) and Pix; owner chose exactly these.

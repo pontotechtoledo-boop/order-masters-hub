@@ -70,7 +70,7 @@ export const createSubscriptionCheckout = createServerFn({ method: "POST" })
           expires_at: Math.floor(Date.now() / 1000) + 1800,
           metadata,
           ...(lifetime
-            ? { payment_intent_data: { description: "Service Pro OS Vitalício", metadata } }
+            ? { payment_method_types: ["card", "pix"], payment_intent_data: { description: "Service Pro OS Vitalício", metadata } }
             : { subscription_data: { metadata } }),
         });
         if (!session.client_secret) throw new Error("Não foi possível preparar o pagamento. Tente novamente.");
