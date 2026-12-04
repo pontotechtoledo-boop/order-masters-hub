@@ -204,6 +204,7 @@
 - [ ] Realizar teste originado na Hotmart e conferir processamento — depende de envio pelo painel Hotmart e e-mail de teste acessível ao usuário; nenhum evento Hotmart registrado na consulta atual
 
 ## Emissão de OS e garantia (04/12/2026)
+- [x] Bloquear pesquisa e troca de OS na emissão contextual; seleção livre na aba Garantias. Testados OS, documento e bancada com OS real no celular e computador; 12 testes passaram, sem emitir novo certificado.
 - [x] Adicionar retorno visível ao sistema na tela de impressão/PDF, inclusive no celular
 - [x] Permitir abrir a emissão de garantia da OS dentro da janela do documento
 - [x] Validar o fluxo autenticado no computador e no celular

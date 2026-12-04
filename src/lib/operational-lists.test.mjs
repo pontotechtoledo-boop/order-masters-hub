@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { initialList, matchesCustomerSearch, matchesOrderSearch, warrantyNumber } from "./operational-lists";
+import { initialList, matchesCustomerSearch, matchesOrderSearch, warrantyNumber, warrantyOrderSelection } from "./operational-lists";
 
 test("garantias sem filtros mostram cinco registros", () => {
   expect(initialList([1,2,3,4,5,6,7], false)).toEqual([1,2,3,4,5]);
@@ -27,6 +27,12 @@ test("PDV encontra cliente antigo por nome sem acentos ou CPF sem pontuação", 
 });
 test("número da garantia é o número da OS", () => {
   expect(warrantyNumber("OS-123")).toBe("123");
+});
+test("garantia aberta pela OS ou bancada mantém a ordem de origem bloqueada", () => {
+  expect(warrantyOrderSelection("OS-3", "OS-8")).toEqual({ locked: true, orderId: "OS-3" });
+});
+test("emissão pela aba Garantias permite selecionar outra ordem", () => {
+  expect(warrantyOrderSelection(undefined, "OS-8")).toEqual({ locked: false, orderId: "OS-8" });
 });
 test("consulta por OS, nome ou CPF", () => {
   expect(matchesOrderSearch("123", "OS-123", "João Silva", "123.456.789-09")).toBe(true);

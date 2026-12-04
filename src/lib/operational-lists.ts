@@ -26,3 +26,7 @@ export function matchesOrderSearch(query: string, number: string, name: string, 
 }
 
 export const warrantyNumber = (orderNumber: string | number) => String(orderNumber).replace(/^OS-/, "");
+
+export function warrantyOrderSelection(fixedOrderId: string | undefined, selectedOrderId: string) {
+  return { locked: Boolean(fixedOrderId), orderId: fixedOrderId ?? selectedOrderId };
+}
