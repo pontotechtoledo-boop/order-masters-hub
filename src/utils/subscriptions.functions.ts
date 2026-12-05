@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
 import { findPlan, hasPaidAccess } from "@/lib/subscriptions";
+import { checkoutPaymentOptions } from "@/lib/checkout-options";
 
 const input = z.object({ organizationId: z.string().uuid().optional(), environment: z.enum(["sandbox", "live"]) });
 
@@ -62,6 +63,7 @@ export const createSubscriptionCheckout = createServerFn({ method: "POST" })
           line_items: [{ price: stripePrice.id, quantity: 1 }],
           mode: lifetime ? "payment" : "subscription",
           ui_mode: "embedded_page",
+          ...checkoutPaymentOptions,
           return_url: "https://serviceproos.app/assinatura?session_id={CHECKOUT_SESSION_ID}", // fixed official destination
           locale: "pt-BR",
           customer: customerId,

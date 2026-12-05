@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { createClient } from '@supabase/supabase-js';
 import { purchaseInput } from '@/lib/public-purchase';
 import { findPlan } from '@/lib/subscriptions';
+import { checkoutPaymentOptions } from '@/lib/checkout-options';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 
 export const startPublicPurchase=createServerFn({method:'POST'}).inputValidator(value=>purchaseInput.parse(value)).handler(async({data})=>{
@@ -27,7 +28,7 @@ export const startPublicPurchase=createServerFn({method:'POST'}).inputValidator(
       // No legacy email match: this is a new purchase identity, not an authenticated user.
       const customer=await stripe.customers.create({email:data.email,name:data.name,metadata:{publicPurchaseId:purchase.id}});
       const metadata={publicPurchaseId:purchase.id,checkoutId:purchase.id};
-      const session=await stripe.checkout.sessions.create({mode:lifetime?'payment':'subscription',ui_mode:'embedded_page',customer:customer.id,line_items:[{price:price.id,quantity:1}],locale:'pt-BR',billing_address_collection:'required',customer_update:{address:'auto'},expires_at:Math.floor(Date.now()/1000)+1800,return_url:`https://serviceproos.app/comprar?purchase=${purchase.id}`,metadata,...(lifetime?{payment_method_types:['card','pix'],payment_intent_data:{description:'Service Pro OS Vitalício',metadata}}:{subscription_data:{metadata}})});
+      const session=await stripe.checkout.sessions.create({mode:lifetime?'payment':'subscription',ui_mode:'embedded_page',...checkoutPaymentOptions,customer:customer.id,line_items:[{price:price.id,quantity:1}],locale:'pt-BR',billing_address_collection:'required',customer_update:{address:'auto'},expires_at:Math.floor(Date.now()/1000)+1800,return_url:`https://serviceproos.app/comprar?purchase=${purchase.id}`,metadata,...(lifetime?{payment_method_types:['card','pix'],payment_intent_data:{description:'Service Pro OS Vitalício',metadata}}:{subscription_data:{metadata}})});
       if(!session.client_secret) throw new Error('Pagamento indisponível.');
       const {error:saveError}=await supabaseAdmin.from('public_subscription_purchases').update({gateway_session_id:session.id}).eq('id',purchase.id);
       if(saveError) {await stripe.checkout.sessions.expire(session.id);throw saveError;}

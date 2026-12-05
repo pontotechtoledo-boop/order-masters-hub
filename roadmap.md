@@ -1,3 +1,7 @@
+## Pagamento objetivo (05/12/2026)
+- [x] Desativar Link e coleta de telefone no pagamento público e autenticado, preservando Pix, cartão e carteiras com cartão.
+- [x] 35 testes passaram; pagamento de teste aberto com Pix em reais e cartão, sem Link nem telefone. Conferido no celular e computador, sem cobrança; tentativa encerrada. Publicação ainda necessária.
+
 ## Oferta vitalícia — dezembro de 2026
 - [x] Tela interna passa a ser “Minha licença”: removidos o título “Assinatura”, a coluna “Plano atual” e os nomes Mensal/Trimestral/Anual; permanecem situação, comprovantes, “Gerenciar cobrança” para períodos já pagos e a oferta vitalícia. Conferido no celular e no computador.
 - [x] Implementar compra única de R$ 127, ativação segura, acesso permanente e revogação por reembolso; funções do banco reconhecem o vitalício. Validação completa de pagamento continua separada abaixo.
