@@ -1,3 +1,9 @@
+## Correções após pedido de reembolso (19/12/2026)
+- [x] Causa localizada nos dados da conta: 5 OS idênticas gravadas em 6 segundos (botão sem bloqueio) e a primeira OS levou ~50 s por causa das fotos; primeira OS da empresa saiu como nº 5; CPF obrigatório levou a CPF fictício.
+- [x] Botões de salvar bloqueiam cliques repetidos; fotos reduzidas e enviadas em paralelo; CPF/CNPJ e e-mail do cliente opcionais; numeração de OS por empresa; Bancada mostra OS em situações intermediárias. Testes das listas passaram e build OK.
+- [ ] Conferir gravação de cliente e OS com fotos numa conta real no celular — não foi possível entrar em uma conta nesta sessão.
+- [ ] Aplicar oferta de R$ 37 focada só em OS (preço, página de vendas, anúncios) — aguarda escolha do proprietário sobre onde aplicar.
+
 ## Pagamento objetivo (05/12/2026)
 - [x] Desativar Link e coleta de telefone no pagamento público e autenticado, preservando Pix, cartão e carteiras com cartão.
 - [x] 35 testes passaram; pagamento de teste aberto com Pix em reais e cartão, sem Link nem telefone. Conferido no celular e computador, sem cobrança; tentativa encerrada. Publicação ainda necessária.

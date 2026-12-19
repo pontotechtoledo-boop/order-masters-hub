@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { initialList, matchesCustomerSearch, matchesOrderSearch, warrantyNumber, warrantyOrderSelection } from "./operational-lists";
+import { initialList, matchesCustomerSearch, matchesOrderSearch, warrantyNumber, warrantyOrderSelection, workbenchColumn } from "./operational-lists";
 
 test("garantias sem filtros mostram cinco registros", () => {
   expect(initialList([1,2,3,4,5,6,7], false)).toEqual([1,2,3,4,5]);
@@ -41,4 +41,11 @@ test("consulta por OS, nome ou CPF", () => {
   expect(matchesOrderSearch("999", "OS-123", "João Silva", "123.456.789-09")).toBe(false);
   expect(matchesOrderSearch("OS-8", "OS-13", "Ana", "13366851902")).toBe(false);
   expect(matchesOrderSearch("OS-8", "OS-8", "Ana", "13366851902")).toBe(true);
+});
+test("toda OS ativa aparece em uma coluna da Bancada", () => {
+  expect(workbenchColumn("Aberta")).toBe("Aberta");
+  expect(workbenchColumn("Triagem")).toBe("Aberta");
+  for (const stage of ["Em processo", "Aprovada", "Aguardando aprovação", "Aguardando peça", "Em testes", "Orçamento", "Diagnóstico", "Retorno de garantia"]) expect(workbenchColumn(stage)).toBe("Em processo");
+  for (const stage of ["Finalizada", "Pronta para retirada", "Entregue"]) expect(workbenchColumn(stage)).toBe("Finalizada");
+  for (const stage of ["Cancelada", "Sem reparo"]) expect(workbenchColumn(stage)).toBeNull();
 });

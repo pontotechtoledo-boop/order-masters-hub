@@ -30,3 +30,12 @@ export const warrantyNumber = (orderNumber: string | number) => String(orderNumb
 export function warrantyOrderSelection(fixedOrderId: string | undefined, selectedOrderId: string) {
   return { locked: Boolean(fixedOrderId), orderId: fixedOrderId ?? selectedOrderId };
 }
+// Coluna da Bancada para cada situação da OS. Segue os mesmos marcos do acompanhamento público
+// (read_order_tracking): nenhuma OS ativa pode sumir da Bancada por estar em uma situação intermediária.
+export type WorkbenchColumn = "Aberta" | "Em processo" | "Finalizada";
+export function workbenchColumn(stage: string): WorkbenchColumn | null {
+  if (stage === "Aberta" || stage === "Triagem") return "Aberta";
+  if (stage === "Finalizada" || stage === "Pronta para retirada" || stage === "Entregue") return "Finalizada";
+  if (stage === "Cancelada" || stage === "Sem reparo") return null;
+  return "Em processo";
+}
