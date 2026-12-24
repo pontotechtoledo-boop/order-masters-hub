@@ -1,7 +1,8 @@
 ## Primeiro acesso após compra (24/12/2026)
-- [ ] Criar senha na própria compra após pagamento verificado, mantendo ativação por e-mail.
-- [ ] Entrar automaticamente após criar senha e orientar recuperação no login sem expor contas.
-- [ ] Testar autorização, formulário no celular/computador e conferir publicação pendente.
+- [x] Criar senha na própria compra após pagamento verificado, mantendo ativação por e-mail.
+- [x] Adicionar entrada automática após salvar senha e orientação de recuperação no login, sem expor contas.
+- [x] Testar autorização (comprador correto, outra compra, link inválido, pendente/reembolsada, senha fraca) e conferir formulário no celular/computador com pagamento e autenticação simulados.
+- [ ] Publicar o novo primeiro acesso — aguarda publicação; entrada automática com pagamento real não exercitada nesta sessão.
 
 ## Oferta de R$ 37 — site, pagamento e Meta (24/12/2026)
 - [x] Preço de teste Stripe atualizado para R$ 37 em pagamento único; catálogo e comunicação focados em OS, preservando funções existentes.

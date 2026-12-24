@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mock } from 'bun';
+import { mock } from 'bun:test';
 
 let row, calls;
 const base={status:'paid',user_id:'owned-user',email:'buyer@example.com',full_name:'Cliente',company_name:'Oficina',invite_token_hash:'private-invite',activation_expires_at:'2100-12-31T00:00:00Z',paid_payload:{priceId:'pontotech_lifetime',status:'active',periodEnd:'infinity'}};
