@@ -1,3 +1,8 @@
+## Primeiro acesso após compra (24/12/2026)
+- [ ] Criar senha na própria compra após pagamento verificado, mantendo ativação por e-mail.
+- [ ] Entrar automaticamente após criar senha e orientar recuperação no login sem expor contas.
+- [ ] Testar autorização, formulário no celular/computador e conferir publicação pendente.
+
 ## Oferta de R$ 37 — site, pagamento e Meta (24/12/2026)
 - [x] Preço de teste Stripe atualizado para R$ 37 em pagamento único; catálogo e comunicação focados em OS, preservando funções existentes.
 - [x] Telas conferidas em 393px e 1280px; pagamento de teste abriu com R$ 37 e cartão, sem telefone. 72 testes passaram, incluindo valores antigos de R$ 127 para liquidação/estorno. Nenhum pagamento completo realizado; Pix não confirmado nesta sessão.

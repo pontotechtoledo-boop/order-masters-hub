@@ -22,3 +22,20 @@ export function paidPurchaseCanActivate(status: string, payload: Record<string, 
 export function publicPurchasePaymentPayload(payload: Record<string, unknown>, purchaseId: string) {
   return { ...payload, checkoutId: z.string().uuid().parse(purchaseId) };
 }
+
+// Email capabilities and checkout capabilities are different credentials; neither is an email lookup.
+export const purchaseActivationInput = z.union([
+  z.object({ purchaseId: z.string().uuid(), token: z.string().min(32).max(100), password: z.string().min(8).max(128) }).strict(),
+  z.object({ purchaseId: z.string().uuid(), browserToken: z.string().min(64).max(100), password: z.string().min(8).max(128) }).strict(),
+]);
+
+export function purchaseReadyForPassword(purchase: {
+  status: string; user_id: string | null; invite_token_hash: string | null;
+  activation_expires_at: string | null; paid_payload: unknown;
+}, now = Date.now()) {
+  const payload = purchase.paid_payload;
+  return Boolean(purchase.user_id && purchase.invite_token_hash && purchase.activation_expires_at
+    && Date.parse(purchase.activation_expires_at) > now
+    && payload && typeof payload === 'object' && !Array.isArray(payload)
+    && paidPurchaseCanActivate(purchase.status, payload as Record<string, unknown>, now));
+}

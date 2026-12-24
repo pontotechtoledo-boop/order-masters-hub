@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { purchaseInput, paidPurchaseCanActivate, publicPurchasePaymentPayload } from './public-purchase.ts';
+import { purchaseInput, paidPurchaseCanActivate, publicPurchasePaymentPayload, purchaseActivationInput, purchaseReadyForPassword } from './public-purchase.ts';
 
 const input={name:'Cliente Exemplo',company:'Oficina Exemplo',email:'TEST@EXAMPLE.COM',document:'58.007.400/0001-09',environment:'sandbox',priceId:'pontotech_monthly',acceptedTerms:true};
 test('first paid invoice binds the subscription to the persisted purchase checkout',()=>{
@@ -37,4 +37,27 @@ test('only confirmed paid purchase with current period permits activation',()=>{
   assert.equal(paidPurchaseCanActivate('revoked',payload,now),false);
   assert.equal(paidPurchaseCanActivate('paid',{...payload,status:'unpaid'},now),false);
   assert.equal(paidPurchaseCanActivate('paid',{...payload,periodEnd:'2026-11-04T00:00:00Z'},now),false);
+});
+const activation={purchaseId:'efd260e1-d5d7-46c8-8585-a105fb112114',password:'Arvore!47'};
+test('checkout password setup requires a scoped browser capability, not an email or ID alone',()=>{
+  assert.equal(purchaseActivationInput.safeParse({...activation,browserToken:'a'.repeat(72)}).success,true);
+  assert.equal(purchaseActivationInput.safeParse(activation).success,false);
+  assert.equal(purchaseActivationInput.safeParse({...activation,email:'test@example.com'}).success,false);
+  assert.equal(purchaseActivationInput.safeParse({...activation,browserToken:'short'}).success,false);
+  assert.equal(purchaseActivationInput.safeParse({...activation,browserToken:'a'.repeat(72),token:'b'.repeat(64)}).success,false);
+});
+test('email activation accepts Auth capabilities of different lengths while still requiring exact server hash matching',()=>{
+  assert.equal(purchaseActivationInput.safeParse({...activation,token:'a'.repeat(54)}).success,true);
+  assert.equal(purchaseActivationInput.safeParse({...activation,token:'a'.repeat(64)}).success,true);
+  assert.equal(purchaseActivationInput.safeParse({...activation,token:'short'}).success,false);
+});
+const ready={status:'paid',user_id:'user',invite_token_hash:'invite',activation_expires_at:'2026-12-31T00:00:00Z',paid_payload:{priceId:'pontotech_lifetime',status:'active',periodEnd:'infinity'}};
+const now=Date.parse('2026-12-24T00:00:00Z');
+test('password setup waits for verified payment and provisioned identity',()=>{
+  assert.equal(purchaseReadyForPassword(ready,now),true);
+  for(const patch of [{status:'pending'},{status:'revoked'},{status:'activated'},{user_id:null},{invite_token_hash:null},{paid_payload:null},{paid_payload:{status:'unpaid',periodEnd:'infinity'}}])assert.equal(purchaseReadyForPassword({...ready,...patch},now),false);
+});
+test('expired capability cannot reset an already issued account',()=>{
+  assert.equal(purchaseReadyForPassword({...ready,activation_expires_at:'2026-12-24T00:00:00Z'},now),false);
+  assert.equal(purchaseReadyForPassword({...ready,activation_expires_at:'invalid'},now),false);
 });

@@ -14,7 +14,7 @@
 - Validate CPF/CNPJ in the shared registration helper and the Auth insert trigger, and copy identity only from supplied signup metadata; this prevents preset names and invalid documents.
 - Normalize signup emails and interpret Auth duplicate responses without exposing account lists; hosted Auth uniqueness remains the account boundary.
 - Public previews import only presentation modules and static data, never operational routes or loaders; the same sidebar serves paid and preview screens.
-- Public Stripe onboarding uses a private server-created purchase, verified invoice or one-time PaymentIntent settlement and one-use email activation before account access; never attach a legacy customer by unauthenticated email match.
+- Public Stripe onboarding uses a private server-created purchase, verified invoice or one-time PaymentIntent settlement and one-use activation authorized by the purchase browser capability or email invite before account access; never attach a legacy customer by unauthenticated email match.
 - Retry public-purchase Stripe identity binding even after local provisioning; activation uses the random Auth invite capability with a non-renewing expiry so partial failures and webhook retries stay recoverable.
 - Keep subscription rules in a shared domain module and enforce writes in database triggers; client UI is never an access boundary.
 - Derive operational write access only from the latest live paid subscription through organization_has_write_access, never legacy trial dates; keep the dashboard closed until billing is verified.
@@ -45,3 +45,4 @@
 - Share checkout wallet/phone options across purchase paths to keep Link disabled consistently without removing card wallets.
 - Public order tracking uses one random capability token per order (order_tracking_links) read via read_order_tracking, exposing only company, OS number, device and status stage; never customer personal data.
 - Keep warranty source selection separate from the viewed order and resolve fixed selections through the shared list helper; this prevents stale or changed OS links in contextual issuance.
+
