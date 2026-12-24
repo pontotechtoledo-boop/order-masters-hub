@@ -2,7 +2,9 @@
 - [x] Preço de teste Stripe atualizado para R$ 37 em pagamento único; catálogo e comunicação focados em OS, preservando funções existentes.
 - [x] Telas conferidas em 393px e 1280px; pagamento de teste abriu com R$ 37 e cartão, sem telefone. 72 testes passaram, incluindo valores antigos de R$ 127 para liquidação/estorno. Nenhum pagamento completo realizado; Pix não confirmado nesta sessão.
 - [x] Arte e texto de R$ 37/OS preparados na Meta e conferidos; anúncio ativo de R$ 127 não substituído, orçamento e situação preservados conforme escolha do proprietário.
-- [ ] Publicação, sincronização do preço real e substituição do anúncio ativo — proprietário escolheu deixar tudo preparado em 24/12; não publicar nem trocar anúncio nesta entrega.
+- [x] Site publicado com R$ 37 (landing e compra conferidas no endereço oficial), preço real de R$ 37 confirmado e descrição do produto no pagamento ajustada para OS; anúncio ativo trocado pela versão com link de acompanhamento no WhatsApp, autorizado pelo proprietário em 24/12.
+- [ ] Veiculação do anúncio — campanha ativa, mas saldo pré-pago da conta Meta está em R$ 0,00; depende de o proprietário adicionar saldo.
+- [ ] Compra real completa de R$ 37 (Pix/cartão, e-mail de ativação) — nenhuma cobrança feita; depende de uma compra real.
 
 ## Correções após pedido de reembolso (19/12/2026)
 - [x] Causa localizada nos dados da conta: 5 OS idênticas gravadas em 6 segundos (botão sem bloqueio) e a primeira OS levou ~50 s por causa das fotos; primeira OS da empresa saiu como nº 5; CPF obrigatório levou a CPF fictício.
