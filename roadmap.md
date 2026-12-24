@@ -1,3 +1,8 @@
+## Ajuda discreta no login (24/12/2026)
+- [x] Remover aviso fixo e abrir duas opções em “Esqueci minha senha”: recuperação e primeiro acesso com guia.
+- [x] Conferir celular e computador, escolha das opções, retorno ao login e envio simulado de recuperação, sem e-mails reais.
+- [ ] Publicar — o proprietário fará a publicação.
+
 ## Primeiro acesso após compra (24/12/2026)
 - [x] Criar senha na própria compra após pagamento verificado, mantendo ativação por e-mail.
 - [x] Adicionar entrada automática após salvar senha e orientação de recuperação no login, sem expor contas.
