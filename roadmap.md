@@ -1,3 +1,8 @@
+## Acesso do Reinaldo liberado manualmente (24/12/2026)
+- [x] Senha definida diretamente na conta reinaldobabr@gmail.com e e-mail confirmado; login testado e aceito.
+- [x] Compra vitalícia da Realltec Receptores marcada como ativada e link de convite antigo removido.
+- [ ] Conferir com o proprietário que ele entrou no painel com a senha enviada.
+
 ## Ajuda discreta no login (24/12/2026)
 - [x] Remover aviso fixo e abrir duas opções em “Esqueci minha senha”: recuperação e primeiro acesso com guia.
 - [x] Conferir celular e computador, escolha das opções, retorno ao login e envio simulado de recuperação, sem e-mails reais.
