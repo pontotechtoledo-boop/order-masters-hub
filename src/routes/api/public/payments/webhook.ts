@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { createStripeClient, verifyWebhook, type StripeEnv } from '@/lib/stripe.server';
 import { stripePeriod, stripeConfirmationKey } from '@/lib/stripe-billing';
 import { publicPurchasePaymentPayload } from '@/lib/public-purchase';
-import { LIFETIME_PERIOD_END, lifetimePlan } from '@/lib/subscriptions';
+import { LIFETIME_PERIOD_END, lifetimePlan, lifetimeSettlementAmount } from '@/lib/subscriptions';
 
 export const Route = createFileRoute('/api/public/payments/webhook')({staticData:{sitemap:false}, server: { handlers: { POST: async ({ request }) => {
   const environment = new URL(request.url).searchParams.get('env');
@@ -141,11 +141,12 @@ async function lifetimeEvent(stripe: StripeClient, session: CheckoutSession, typ
   if (!paymentId) return null;
   const items = await stripe.checkout.sessions.listLineItems(session.id, { limit: 1 });
   const price = items.data[0]?.price;
-  const priceId = price?.lookup_key ?? price?.metadata['lovable_external_id'];
-  if (priceId !== lifetimePlan.id || price?.currency !== 'brl' || price.unit_amount !== lifetimePlan.amount || session.amount_total !== lifetimePlan.amount || items.data[0]?.quantity !== 1) throw new Error('Pagamento vitalício não confere com o catálogo.');
+  const amount = lifetimeSettlementAmount(price);
+  const priceId = lifetimePlan.id;
+  if (amount === null || session.amount_total !== amount || items.data[0]?.quantity !== 1) throw new Error('Pagamento vitalício não confere com o catálogo.');
   if (type === 'checkout.completed') {
     const payment = await stripe.paymentIntents.retrieve(paymentId);
-    if (session.payment_status !== 'paid' || session.status !== 'complete' || payment.status !== 'succeeded' || payment.amount_received !== lifetimePlan.amount || payment.currency !== 'brl') return null;
+    if (session.payment_status !== 'paid' || session.status !== 'complete' || payment.status !== 'succeeded' || payment.amount_received !== amount || payment.currency !== 'brl') return null;
   }
   const customerId = typeof session.customer === 'string' ? session.customer : session.customer?.id;
   return { type, invoiceId: type === 'checkout.completed' ? paymentId : undefined, publicPurchaseId: session.metadata?.['publicPurchaseId'], payload: {

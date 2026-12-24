@@ -4,7 +4,20 @@ export const subscriptionPlans = [
   { id: "pontotech_yearly", name: "Anual", amount: 29990, interval: "year", frequency: 1, period: "por ano", renewal: "Renovação a cada ano" },
 ] as const;
 /** Pagamento único: acesso permanente, sem renovação. É a oferta vendida a novos clientes. */
-export const lifetimePlan = { id: "pontotech_lifetime", name: "Vitalício", amount: 12700, interval: null, frequency: 0, period: "pagamento único", renewal: "Sem mensalidade" } as const;
+export const lifetimePlan = { id: "pontotech_lifetime", name: "Vitalício", amount: 3700, interval: null, frequency: 0, period: "pagamento único", renewal: "Sem mensalidade" } as const;
+/** Verified former prices remain valid only for their original Stripe price objects.
+ * Replacing a lookup key must not break delayed Pix settlement or refunds. */
+const formerLifetimePrices: Record<string, number> = {
+  price_1Uihgb7JUi2cQ6xCrCtVCtUg: 12700, // test
+  price_1UijzC9EqN5wotlWkJmrG3vp: 12700, // live
+};
+export function lifetimeSettlementAmount(price: { id: string; lookup_key: string | null; metadata?: Record<string, string>; currency: string; unit_amount: number | null } | null | undefined) {
+  if (!price || price.currency !== "brl") return null;
+  const former = formerLifetimePrices[price.id];
+  if (former !== undefined) return price.unit_amount === former ? former : null;
+  const identity = price.lookup_key ?? price.metadata?.["lovable_external_id"];
+  return identity === lifetimePlan.id && price.unit_amount === lifetimePlan.amount ? lifetimePlan.amount : null;
+}
 export const allPlans = [...subscriptionPlans, lifetimePlan] as const;
 export type PlanId = (typeof allPlans)[number]["id"];
 export const LIFETIME_PERIOD_END = "infinity";

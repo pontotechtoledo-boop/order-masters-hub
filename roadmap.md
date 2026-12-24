@@ -1,8 +1,14 @@
+## Oferta de R$ 37 — site, pagamento e Meta (24/12/2026)
+- [x] Preço de teste Stripe atualizado para R$ 37 em pagamento único; catálogo e comunicação focados em OS, preservando funções existentes.
+- [ ] Conferir telas e pagamento de teste por R$ 37; preservar liquidação e estorno das compras de R$ 127.
+- [ ] Adaptar arte e texto do Meta para R$ 37 e OS, sem mudar orçamento ou ativação.
+- [ ] Publicação e sincronização do preço real — aguarda versão verificada e publicação.
+
 ## Correções após pedido de reembolso (19/12/2026)
 - [x] Causa localizada nos dados da conta: 5 OS idênticas gravadas em 6 segundos (botão sem bloqueio) e a primeira OS levou ~50 s por causa das fotos; primeira OS da empresa saiu como nº 5; CPF obrigatório levou a CPF fictício.
 - [x] Botões de salvar bloqueiam cliques repetidos; fotos reduzidas e enviadas em paralelo; CPF/CNPJ e e-mail do cliente opcionais; numeração de OS por empresa; Bancada mostra OS em situações intermediárias. Testes das listas passaram e build OK.
 - [ ] Conferir gravação de cliente e OS com fotos numa conta real no celular — não foi possível entrar em uma conta nesta sessão.
-- [ ] Aplicar oferta de R$ 37 focada só em OS (preço, página de vendas, anúncios) — aguarda escolha do proprietário sobre onde aplicar.
+- [ ] Aplicar oferta de R$ 37 focada só em OS (preço, página de vendas, anúncios) — escopo confirmado: site, pagamento e anúncio; execução acima.
 
 ## Pagamento objetivo (05/12/2026)
 - [x] Desativar Link e coleta de telefone no pagamento público e autenticado, preservando Pix, cartão e carteiras com cartão.

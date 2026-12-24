@@ -1,17 +1,17 @@
 import { describe, expect, test } from "bun:test";
-import { findPlan, hasPaidAccess, isInRenewalGrace, selectedPlan, isDecemberOffer, lifetimeNormalPrice, lifetimeDecemberSaving } from "./subscriptions";
+import { findPlan, hasPaidAccess, isInRenewalGrace, selectedPlan, isDecemberOffer, lifetimeNormalPrice, lifetimeDecemberSaving, lifetimeSettlementAmount } from "./subscriptions";
 describe("Planos aprovados", () => {
   test("preço normal informado é R$ 327", () => {
     expect(lifetimeNormalPrice).toBe(32700);
   });
-  test("condição de R$ 127 economiza R$ 200 sobre o normal previsto", () => {
-    expect(lifetimeDecemberSaving).toBe(20000);
+  test("condição de R$ 37 economiza R$ 290 sobre o normal previsto", () => {
+    expect(lifetimeDecemberSaving).toBe(29000);
     expect(lifetimeNormalPrice - findPlan('pontotech_lifetime').amount).toBe(lifetimeDecemberSaving);
   });
   test("destaque de dezembro não permanece em janeiro", () => {
     expect(isDecemberOffer(new Date("2026-12-03T22:21:00Z"))).toBe(true);
     expect(isDecemberOffer(new Date("2027-01-01T00:00:00Z"))).toBe(false);
-    expect(findPlan("pontotech_lifetime").amount).toBe(12700);
+    expect(findPlan("pontotech_lifetime").amount).toBe(3700);
   });
   test("escolha antecipada aceita o vitalício e os planos anteriores do catálogo", () => {
     for (const id of ["pontotech_monthly", "pontotech_quarterly", "pontotech_yearly", "pontotech_lifetime"]) expect(selectedPlan(id)).toBe(id);
@@ -32,8 +32,8 @@ describe("Planos aprovados", () => {
   test("mensal R$ 29,90 por mês", () => { expect(findPlan("pontotech_monthly")).toMatchObject({ amount: 2990, interval: "month", frequency: 1 }); });
   test("trimestral R$ 69,90 a cada três meses", () => { expect(findPlan("pontotech_quarterly")).toMatchObject({ amount: 6990, interval: "month", frequency: 3 }); });
   test("anual R$ 299,90 por ano", () => { expect(findPlan("pontotech_yearly")).toMatchObject({ amount: 29990, interval: "year", frequency: 1 }); });
-  test("vitalício custa R$ 127 em pagamento único, sem recorrência", () => {
-    expect(findPlan("pontotech_lifetime")).toMatchObject({ amount: 12700, interval: null, frequency: 0 });
+  test("vitalício custa R$ 37 em pagamento único, sem recorrência", () => {
+    expect(findPlan("pontotech_lifetime")).toMatchObject({ amount: 3700, interval: null, frequency: 0 });
   });
   test("licença vitalícia confirmada mantém acesso sem vencimento", () => {
     const license = { status: "active", current_period_end: "infinity" };
@@ -68,4 +68,19 @@ describe("Planos aprovados", () => {
     expect(hasPaidAccess(sub, Date.parse("2026-11-07T23:59:59Z"))).toBe(true);
     expect(hasPaidAccess(sub, Date.parse("2026-11-08T00:00:00Z"))).toBe(false);
   });
+});
+
+const currentPrice = { id: "price_new", lookup_key: "pontotech_lifetime", currency: "brl", unit_amount: 3700 };
+test("novo pagamento vitalício exige R$ 37 no catálogo correto", () => {
+  expect(lifetimeSettlementAmount(currentPrice)).toBe(3700);
+  expect(lifetimeSettlementAmount({...currentPrice, unit_amount: 12700})).toBeNull();
+  expect(lifetimeSettlementAmount({...currentPrice, lookup_key: "other"})).toBeNull();
+  expect(lifetimeSettlementAmount({...currentPrice, currency: "usd"})).toBeNull();
+});
+test("Pix e estornos anteriores preservam o valor dos preços originais verificados", () => {
+  for (const id of ["price_1Uihgb7JUi2cQ6xCrCtVCtUg", "price_1UijzC9EqN5wotlWkJmrG3vp"]) {
+    expect(lifetimeSettlementAmount({...currentPrice, id, lookup_key: null, unit_amount: 12700})).toBe(12700);
+    expect(lifetimeSettlementAmount({...currentPrice, id, unit_amount: 3700})).toBeNull();
+  }
+  expect(lifetimeSettlementAmount(null)).toBeNull();
 });
