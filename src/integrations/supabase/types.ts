@@ -835,6 +835,39 @@ export type Database = {
         }
         Relationships: []
       }
+      purchase_reminders: {
+        Row: {
+          detail: string | null
+          provider_message_id: string | null
+          purchase_id: string
+          sent_at: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          detail?: string | null
+          provider_message_id?: string | null
+          purchase_id: string
+          sent_at?: string
+          status?: string
+        }
+        Update: {
+          detail?: string | null
+          provider_message_id?: string | null
+          purchase_id?: string
+          sent_at?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_reminders_purchase_id_fkey"
+            columns: ["purchase_id"]
+            isOneToOne: true
+            referencedRelation: "public_subscription_purchases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sale_items: {
         Row: {
           description: string
