@@ -242,3 +242,9 @@
 - [x] Adicionar retorno visível ao sistema na tela de impressão/PDF, inclusive no celular
 - [x] Permitir abrir a emissão de garantia da OS dentro da janela do documento
 - [x] Validar o fluxo autenticado no computador e no celular
+
+## Lembretes automáticos de compra (29/12/2026)
+- [x] Confirmar Gmail e prazo de duas horas; conectar Gmail sem enviar mensagens.
+- [ ] Preparar automação, exclusão de pagantes, prevenção de repetição e descadastro.
+- [ ] Adaptar Administração e validar com envios simulados.
+- [ ] Publicar e ativar envio real — aguarda confirmação do proprietário; não disparar para contatos antigos automaticamente.

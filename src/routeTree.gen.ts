@@ -27,7 +27,9 @@ import { Route as AuthenticatedAssinaturaRouteImport } from './routes/_authentic
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AcompanharTokenRouteImport } from './routes/acompanhar.$token'
 import { Route as OrcamentoTokenRouteImport } from './routes/orcamento.$token'
+import { Route as ApiPublicJobsPurchaseRemindersRouteImport } from './routes/api/public/jobs/purchase-reminders'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
+import { Route as ApiPublicPurchaseRemindersUnsubscribeRouteImport } from './routes/api/public/purchase-reminders/unsubscribe'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -121,10 +123,22 @@ const OrcamentoTokenRoute = OrcamentoTokenRouteImport.update({
   path: '/orcamento/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicJobsPurchaseRemindersRoute =
+  ApiPublicJobsPurchaseRemindersRouteImport.update({
+    id: '/api/public/jobs/purchase-reminders',
+    path: '/api/public/jobs/purchase-reminders',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
     path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicPurchaseRemindersUnsubscribeRoute =
+  ApiPublicPurchaseRemindersUnsubscribeRouteImport.update({
+    id: '/api/public/purchase-reminders/unsubscribe',
+    path: '/api/public/purchase-reminders/unsubscribe',
     getParentRoute: () => rootRouteImport,
   } as any)
 const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
@@ -162,7 +176,9 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/acompanhar/$token': typeof AcompanharTokenRoute
   '/orcamento/$token': typeof OrcamentoTokenRoute
+  '/api/public/jobs/purchase-reminders': typeof ApiPublicJobsPurchaseRemindersRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/api/public/purchase-reminders/unsubscribe': typeof ApiPublicPurchaseRemindersUnsubscribeRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -185,7 +201,9 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/acompanhar/$token': typeof AcompanharTokenRoute
   '/orcamento/$token': typeof OrcamentoTokenRoute
+  '/api/public/jobs/purchase-reminders': typeof ApiPublicJobsPurchaseRemindersRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/api/public/purchase-reminders/unsubscribe': typeof ApiPublicPurchaseRemindersUnsubscribeRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -210,7 +228,9 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/acompanhar/$token': typeof AcompanharTokenRoute
   '/orcamento/$token': typeof OrcamentoTokenRoute
+  '/api/public/jobs/purchase-reminders': typeof ApiPublicJobsPurchaseRemindersRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/api/public/purchase-reminders/unsubscribe': typeof ApiPublicPurchaseRemindersUnsubscribeRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -235,7 +255,9 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/acompanhar/$token'
     | '/orcamento/$token'
+    | '/api/public/jobs/purchase-reminders'
     | '/api/public/payments/webhook'
+    | '/api/public/purchase-reminders/unsubscribe'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -258,7 +280,9 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/acompanhar/$token'
     | '/orcamento/$token'
+    | '/api/public/jobs/purchase-reminders'
     | '/api/public/payments/webhook'
+    | '/api/public/purchase-reminders/unsubscribe'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -282,7 +306,9 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/acompanhar/$token'
     | '/orcamento/$token'
+    | '/api/public/jobs/purchase-reminders'
     | '/api/public/payments/webhook'
+    | '/api/public/purchase-reminders/unsubscribe'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -305,7 +331,9 @@ export interface RootRouteChildren {
   TermosRoute: typeof TermosRoute
   AcompanharTokenRoute: typeof AcompanharTokenRoute
   OrcamentoTokenRoute: typeof OrcamentoTokenRoute
+  ApiPublicJobsPurchaseRemindersRoute: typeof ApiPublicJobsPurchaseRemindersRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
+  ApiPublicPurchaseRemindersUnsubscribeRoute: typeof ApiPublicPurchaseRemindersUnsubscribeRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -439,11 +467,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrcamentoTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/jobs/purchase-reminders': {
+      id: '/api/public/jobs/purchase-reminders'
+      path: '/api/public/jobs/purchase-reminders'
+      fullPath: '/api/public/jobs/purchase-reminders'
+      preLoaderRoute: typeof ApiPublicJobsPurchaseRemindersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
       fullPath: '/api/public/payments/webhook'
       preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/purchase-reminders/unsubscribe': {
+      id: '/api/public/purchase-reminders/unsubscribe'
+      path: '/api/public/purchase-reminders/unsubscribe'
+      fullPath: '/api/public/purchase-reminders/unsubscribe'
+      preLoaderRoute: typeof ApiPublicPurchaseRemindersUnsubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lovable/email/auth/preview': {
@@ -500,7 +542,10 @@ const rootRouteChildren: RootRouteChildren = {
   TermosRoute: TermosRoute,
   AcompanharTokenRoute: AcompanharTokenRoute,
   OrcamentoTokenRoute: OrcamentoTokenRoute,
+  ApiPublicJobsPurchaseRemindersRoute: ApiPublicJobsPurchaseRemindersRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
+  ApiPublicPurchaseRemindersUnsubscribeRoute:
+    ApiPublicPurchaseRemindersUnsubscribeRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,

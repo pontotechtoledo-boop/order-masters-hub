@@ -4,6 +4,13 @@
 export const REMINDER_SUBJECT = "Ficou alguma dúvida sobre o Service Pro OS?";
 export const PURCHASE_PAGE_URL = "https://serviceproos.app/comprar";
 export const MAX_REMINDERS_PER_SEND = 30;
+export const REMINDER_DELAY_MS = 2 * 60 * 60 * 1000;
+export const AUTOMATIC_REMINDERS_BATCH_SIZE = 10;
+
+export function isReminderDue(createdAt: string, now = Date.now()): boolean {
+  const started = Date.parse(createdAt);
+  return Number.isFinite(started) && now - started >= REMINDER_DELAY_MS;
+}
 
 export interface PurchaseReminderRow {
   id: string;
@@ -38,7 +45,7 @@ export function reminderGreeting(fullName: string): string {
   return first ? `Olá, ${first}! Tudo bem?` : "Olá! Tudo bem?";
 }
 
-export function reminderPlainText(fullName: string): string {
+export function reminderPlainText(fullName: string, unsubscribeUrl?: string): string {
   return [
     reminderGreeting(fullName),
     "",
@@ -54,7 +61,7 @@ export function reminderPlainText(fullName: string): string {
     "Abraço,",
     "PontoTech Toledo · Service Pro OS",
     "",
-    "(Se não tiver mais interesse ou não quiser receber novos contatos, é só responder este e-mail avisando.)",
+    unsubscribeUrl ? `Não quer receber lembretes? ${unsubscribeUrl}` : "(Se não tiver mais interesse ou não quiser receber novos contatos, é só responder este e-mail avisando.)",
   ].join("\n");
 }
 
@@ -63,7 +70,7 @@ const escapeHtml = (value: string) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c,
   );
 
-export function reminderHtml(fullName: string): string {
+export function reminderHtml(fullName: string, unsubscribeUrl?: string): string {
   const greeting = escapeHtml(reminderGreeting(fullName));
   return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -93,7 +100,7 @@ export function reminderHtml(fullName: string): string {
             </tr>
             <tr>
               <td style="padding:18px 28px;border-top:1px solid #DCE7F3;">
-                <p style="margin:0;font-size:12px;line-height:1.5;color:#5B6B85;">Se não tiver mais interesse ou não quiser receber novos contatos, é só responder este e-mail avisando.</p>
+                <p style="margin:0;font-size:12px;line-height:1.5;color:#5B6B85;">${unsubscribeUrl ? `<a href="${escapeHtml(unsubscribeUrl)}" style="color:#1479C9;">Não receber lembretes de compra</a>` : "Se não tiver mais interesse ou não quiser receber novos contatos, é só responder este e-mail avisando."}</p>
               </td>
             </tr>
           </table>
