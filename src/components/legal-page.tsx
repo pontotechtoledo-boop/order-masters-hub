@@ -15,7 +15,7 @@ export function LegalPage({ title, children }: { title: string; children: ReactN
       <h1 className="font-display text-3xl font-bold">{title}</h1>
       <p className="text-xs text-muted-foreground">Última atualização: 18/10/2026</p>
       {children}
-      <nav className="flex gap-4 border-t pt-6 text-xs text-muted-foreground"><a href="/termos" className="underline">Termos</a><a href="/privacidade" className="underline">Privacidade</a><a href="/reembolso" className="underline">Reembolso</a></nav>
+      <nav className="flex gap-4 border-t pt-6 text-xs text-muted-foreground"><a href="/termos" className="underline">Termos</a><a href="/privacidade" className="underline">Privacidade</a></nav>
     </article>
   </main>;
 }
