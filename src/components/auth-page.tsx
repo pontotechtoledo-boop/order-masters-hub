@@ -21,7 +21,7 @@ export function AuthPage({ plano }: { plano?: ReturnType<typeof selectedPlan> })
           {message&&<p className="rounded-md border bg-muted p-3 text-sm" role="status">{message}</p>}
           <Button className="mt-1 h-12 gap-2 shadow-brand" disabled={loading}>{loading?"Entrando…":<>Entrar no painel <ArrowRight className="size-4"/></>}</Button>
         </form>
-        <p className="mt-4 flex justify-center gap-3 text-xs text-muted-foreground"><a href="/termos" className="underline">Termos</a><a href="/privacidade" className="underline">Privacidade</a><a href="/reembolso" className="underline">Reembolso</a></p>
+        <p className="mt-4 flex justify-center gap-3 text-xs text-muted-foreground"><a href="/termos" className="underline">Termos</a><a href="/privacidade" className="underline">Privacidade</a></p>
       </div>
     </section>
     <aside className="auth-showcase relative hidden min-h-screen overflow-hidden bg-brand-ink p-12 text-brand-ink-foreground lg:flex lg:flex-col lg:justify-between">
